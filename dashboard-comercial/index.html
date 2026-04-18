@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity — Dashboard Comercial</title>
+  <meta name="description" content="Panel de control comercial de Antigravity para gestión de compradores internacionales de carbón.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #060d14;
+      --bg-mid:     #0c1a26;
+      --bg-card:    rgba(255,255,255,0.04);
+      --border:     rgba(255,255,255,0.08);
+      --accent:     #00e676;
+      --accent-dim: rgba(0,230,118,0.12);
+      --accent2:    #00b4d8;
+      --gold:       #ffc107;
+      --gold-dim:   rgba(255,193,7,0.12);
+      --red:        #ff5252;
+      --text-1:     #f0f4f8;
+      --text-2:     #8899aa;
+      --text-3:     #4a5a6a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% 0%, rgba(0,180,216,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(0,230,118,0.07) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      padding: 0 40px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(6,13,20,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #00e676, #00b4d8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 16px; }
+
+    .status-dot {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--text-2);
+    }
+    .status-dot::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .header-date { font-size: 0.8rem; color: var(--text-3); }
+
+    /* ── Toolbar button ── */
+    .btn-export {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--accent-dim); border: 1px solid rgba(0,230,118,0.3);
+      border-radius: 8px; padding: 6px 14px;
+      color: var(--accent); font-family: inherit; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-export:hover { background: rgba(0,230,118,0.2); transform: translateY(-1px); }
+
+    /* ── Main ── */
+    main {
+      position: relative; z-index: 1;
+      max-width: 1440px; margin: 0 auto;
+      padding: 40px 40px 80px;
+    }
+
+    .page-title {
+      font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .page-subtitle { color: var(--text-2); font-size: 0.9rem; margin-bottom: 36px; }
+
+    /* ── KPI Grid ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px 24px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      cursor: default; position: relative; overflow: hidden;
+    }
+    .kpi-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .kpi-card:hover {
+      border-color: rgba(0,230,118,0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+    .kpi-label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-2);
+    }
+    .kpi-icon { font-size: 1.6rem; opacity: 0.5; line-height: 1; }
+
+    .kpi-value {
+      font-family: 'Outfit', sans-serif; font-size: 2.1rem; font-weight: 700;
+      line-height: 1; margin-bottom: 6px;
+    }
+    .kpi-value.accent { color: var(--accent); }
+    .kpi-value.blue   { color: var(--accent2); }
+    .kpi-value.gold   { color: var(--gold); }
+
+    .kpi-meta { font-size: 0.75rem; color: var(--text-3); }
+
+    /* ─ KPI mini progress ─ */
+    .kpi-bar-wrap {
+      margin-top: 14px; height: 3px; background: rgba(255,255,255,0.06);
+      border-radius: 3px; overflow: hidden;
+    }
+    .kpi-bar {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* ── Charts Row ── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .chart-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .chart-title {
+      font-family: 'Outfit', sans-serif; font-size: 0.92rem; font-weight: 600;
+      margin-bottom: 18px; color: var(--text-1);
+    }
+
+    /* Donut chart */
+    .donut-wrap { display: flex; align-items: center; gap: 24px; }
+    .donut-svg { flex-shrink: 0; }
+    .donut-legend { display: flex; flex-direction: column; gap: 12px; }
+    .donut-legend-item { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .donut-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .donut-legend-label { color: var(--text-2); }
+    .donut-legend-val { font-weight: 600; color: var(--text-1); margin-left: auto; padding-left: 12px; }
+
+    /* Bar chart */
+    .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; }
+    .bar-name { width: 130px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
+    .bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+    .bar-fill {
+      height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width 1s cubic-bezier(0.16,1,0.3,1);
+    }
+    .bar-val { width: 60px; text-align: right; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.78rem; color: var(--text-1); }
+
+    /* ── Section Header ── */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; flex-wrap: wrap; gap: 12px;
+    }
+    .section-left { display: flex; align-items: baseline; gap: 12px; }
+    .section-title { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 600; }
+    .result-count {
+      font-size: 0.78rem; color: var(--text-3);
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      padding: 2px 10px; border-radius: 20px;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .search-box { position: relative; }
+    .search-box input {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px 8px 34px;
+      color: var(--text-1); font-family: inherit; font-size: 0.85rem;
+      width: 200px; outline: none; transition: border-color 0.2s, width 0.3s;
+    }
+    .search-box input:focus { border-color: rgba(0,230,118,0.4); width: 240px; }
+    .search-box::before {
+      content: '⌕'; position: absolute; left: 10px; top: 50%;
+      transform: translateY(-50%); font-size: 1rem; color: var(--text-3);
+      pointer-events: none;
+    }
+
+    .filter-btn {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px;
+      color: var(--text-2); font-family: inherit; font-size: 0.82rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover      { border-color: rgba(0,230,118,0.3); color: var(--text-1); }
+    .filter-btn.active     { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+    /* ── Table ── */
+    .table-wrapper {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; backdrop-filter: blur(12px);
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead th {
+      background: rgba(255,255,255,0.03); padding: 13px 18px;
+      text-align: left; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-2); border-bottom: 1px solid var(--border);
+      cursor: pointer; user-select: none; white-space: nowrap;
+      transition: color 0.2s;
+    }
+    thead th:hover { color: var(--text-1); }
+    thead th.sort-asc::after  { content: ' ↑'; color: var(--accent); }
+    thead th.sort-desc::after { content: ' ↓'; color: var(--accent); }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+      animation: fadeInRow 0.35s ease both;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    tbody td { padding: 13px 18px; font-size: 0.875rem; color: var(--text-1); vertical-align: middle; }
+
+    @keyframes fadeInRow {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .buyer-name { font-weight: 600; }
+    .buyer-country { font-size: 0.73rem; color: var(--text-2); margin-top: 2px; }
+
+    /* Product tags */
+    .product-tag {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 20px; font-size: 0.73rem; font-weight: 600;
+    }
+    .product-termico     { background: rgba(255,152,0,0.14); color: #ffb74d; border: 1px solid rgba(255,152,0,0.2); }
+    .product-metalurgico { background: rgba(3,169,244,0.13); color: #4fc3f7; border: 1px solid rgba(3,169,244,0.2); }
+
+    /* Volume cell */
+    .vol-cell {}
+    .vol-num { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem; }
+    .vol-bar-wrap { margin-top: 5px; height: 4px; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; width: 100px; }
+    .vol-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+
+    /* Frequency badge — color coded */
+    .badge-freq {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 20px; font-size: 0.73rem; font-weight: 500;
+    }
+    .freq-mensual    { background: rgba(0,230,118,0.1);  color: var(--accent);  border: 1px solid rgba(0,230,118,0.2); }
+    .freq-bimestral  { background: rgba(0,180,216,0.1);  color: var(--accent2); border: 1px solid rgba(0,180,216,0.2); }
+    .freq-trimestral { background: rgba(255,193,7,0.1);  color: var(--gold);    border: 1px solid rgba(255,193,7,0.2); }
+    .freq-ocasional  { background: rgba(255,82,82,0.1);  color: #ff8a80;        border: 1px solid rgba(255,82,82,0.2); }
+
+    /* Classification badge */
+    .badge-estrategico {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 0.73rem; font-weight: 700;
+      background: var(--gold-dim); color: var(--gold);
+      border: 1px solid rgba(255,193,7,0.25);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    .badge-regular {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 20px;
+      font-size: 0.73rem; color: var(--text-3);
+      background: rgba(255,255,255,0.04);
+    }
+    @keyframes shimmer {
+      0%,100% { box-shadow: none; }
+      50% { box-shadow: 0 0 14px rgba(255,193,7,0.28); }
+    }
+
+    /* Loading */
+    .loading-row td {
+      text-align: center; padding: 60px 20px; color: var(--text-3);
+    }
+    .spinner {
+      display: inline-block; width: 28px; height: 28px;
+      border: 3px solid var(--border); border-top-color: var(--accent);
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Footer bar ── */
+    .table-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.77rem; color: var(--text-3);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .charts-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      header { padding: 0 20px; }
+      main { padding: 24px 16px 60px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      thead th:nth-child(4), tbody td:nth-child(4),
+      thead th:nth-child(5), tbody td:nth-child(5) { display: none; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="logo">⬡ Antigravity</div>
+  <div class="header-right">
+    <button class="btn-export" onclick="exportCSV()" title="Exportar tabla como CSV">
+      ⬇ Exportar CSV
+    </button>
+    <div class="status-dot">Sistema activo</div>
+    <div class="header-date" id="headerDate"></div>
+  </div>
+</header>
+
+<!-- ─── MAIN ─── -->
+<main>
+
+  <h1 class="page-title">Dashboard Comercial</h1>
+  <p class="page-subtitle">Compradores internacionales · Gestión de volumen y clasificación CRM</p>
+
+  <!-- ── KPIs ── -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-label">Total Compradores</div>
+        <div class="kpi-icon">🤝</div>
+      </div>
+      <div class="kpi-value accent" id="totalClientes">—</div>
+      <div class="kpi-meta">Clientes activos en cartera</div>
+      <div class="kpi-bar-wrap"><div class="kpi-bar" id="bar1" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-label">Volumen Total</div>
+        <div class="kpi-icon">⚖️</div>
+      </div>
+      <div class="kpi-value blue" id="volumenTotal">—</div>
+      <div class="kpi-meta">Toneladas métricas comprometidas</div>
+      <div class="kpi-bar-wrap"><div class="kpi-bar" id="bar2" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-label">Promedio por Cliente</div>
+        <div class="kpi-icon">📊</div>
+      </div>
+      <div class="kpi-value gold" id="promedio">—</div>
+      <div class="kpi-meta">MT / comprador</div>
+      <div class="kpi-bar-wrap"><div class="kpi-bar" id="bar3" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-label">Clientes Estratégicos</div>
+        <div class="kpi-icon">🔥</div>
+      </div>
+      <div class="kpi-value accent" id="estrategicos">—</div>
+      <div class="kpi-meta">≥ 100,000 MT</div>
+      <div class="kpi-bar-wrap"><div class="kpi-bar" id="bar4" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- ── Charts ── -->
+  <div class="charts-row">
+
+    <!-- Donut: Térmico vs Metalúrgico -->
+    <div class="chart-card">
+      <div class="chart-title">Distribución por Tipo de Carbón</div>
+      <div class="donut-wrap">
+        <svg class="donut-svg" id="donutSvg" width="120" height="120" viewBox="0 0 120 120"></svg>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
+    </div>
+
+    <!-- Bar: Top compradores -->
+    <div class="chart-card">
+      <div class="chart-title">Top Compradores por Volumen (MT)</div>
+      <div class="bar-chart" id="barChart"></div>
+    </div>
+
+  </div>
+
+  <!-- ── Table ── -->
+  <div class="section-header">
+    <div class="section-left">
+      <h2 class="section-title">Registro de Compradores</h2>
+      <span class="result-count" id="resultCount">0 registros</span>
+    </div>
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar comprador..." oninput="filtrarTabla()" autocomplete="off">
+      </div>
+      <button class="filter-btn active" onclick="setFiltro('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="setFiltro('termico', this)">Térmico</button>
+      <button class="filter-btn" onclick="setFiltro('metalurgico', this)">Metalúrgico</button>
+      <button class="filter-btn" onclick="setFiltro('estrategico', this)">🔥 Estratégicos</button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table id="tablaCompradores">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)" data-col="0">Comprador</th>
+          <th onclick="sortTable(1)" data-col="1">Producto</th>
+          <th onclick="sortTable(2)" data-col="2">Cantidad (MT)</th>
+          <th onclick="sortTable(3)" data-col="3">Puerto / Destino</th>
+          <th onclick="sortTable(4)" data-col="4">Frecuencia</th>
+          <th>Clasificación</th>
+        </tr>
+      </thead>
+      <tbody id="tablaDatos">
+        <tr class="loading-row">
+          <td colspan="6">
+            <div class="spinner"></div>
+            <p>Cargando datos...</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-footer">
+      <span id="footerInfo">—</span>
+      <span>Antigravity CRM v2.0</span>
+    </div>
+  </div>
+
+</main>
+
+<!-- ─── SCRIPT ─── -->
+<script type="module">
+
+  /* ── Configuración Firebase ── */
+  const USE_FIREBASE = false;
+  const firebaseConfig = {
+    apiKey:    "TU_API_KEY",
+    authDomain:"TU_PROYECTO.firebaseapp.com",
+    projectId: "TU_PROYECTO_ID",
+  };
+
+  /* ── Datos demo ── */
+  const DEMO_DATA = [
+    { nombre:"Shenhua Group Corp.",     pais:"China",         producto:"Termico",     cantidad:420000, puerto:"Qinhuangdao Port",  frecuencia:"Mensual"    },
+    { nombre:"Shaanxi Energy Group",    pais:"China",         producto:"Termico",     cantidad:350000, puerto:"Puerto de Tianjin", frecuencia:"Mensual"    },
+    { nombre:"Korea Electric Power",    pais:"Corea del Sur", producto:"Termico",     cantidad:290000, puerto:"Incheon Terminal",  frecuencia:"Mensual"    },
+    { nombre:"POSCO Trading Co.",       pais:"Corea del Sur", producto:"Metalurgico", cantidad:210000, puerto:"Incheon Terminal",  frecuencia:"Bimestral"  },
+    { nombre:"Adani Enterprises Ltd.",  pais:"India",         producto:"Termico",     cantidad:180000, puerto:"Mundra Port",       frecuencia:"Mensual"    },
+    { nombre:"Vitol Commodities SA",    pais:"Suiza",         producto:"Termico",     cantidad:140000, puerto:"Rotterdam Terminal",frecuencia:"Bimestral"  },
+    { nombre:"PT Bukit Asam",           pais:"Indonesia",     producto:"Termico",     cantidad:105000, puerto:"Tarahan Terminal",  frecuencia:"Bimestral"  },
+    { nombre:"Trafigura South Asia",    pais:"Singapur",      producto:"Metalurgico", cantidad:95000,  puerto:"Jurong Island",     frecuencia:"Trimestral" },
+    { nombre:"Glencore Coal Latam",     pais:"Brasil",        producto:"Termico",     cantidad:75000,  puerto:"Porto de Pecém",    frecuencia:"Trimestral" },
+    { nombre:"Indo Tambangraya Megah",  pais:"Indonesia",     producto:"Metalurgico", cantidad:60000,  puerto:"Balikpapan Port",   frecuencia:"Ocasional"  },
+  ];
+
+  /* ── Utilidades ── */
+  const fmt = n => Number(n).toLocaleString('es-ES');
+  const now = new Date();
+  document.getElementById('headerDate').textContent =
+    now.toLocaleDateString('es-ES', { weekday:'short', year:'numeric', month:'short', day:'numeric' });
+
+  let allData      = [];
+  let filtroActivo = 'todos';
+  let sortCol      = 2;   // default: sort by cantidad
+  let sortDir      = -1;  // -1 = desc
+
+  /* ── Sort ── */
+  window.sortTable = function(col) {
+    if (sortCol === col) sortDir *= -1;
+    else { sortCol = col; sortDir = col === 2 ? -1 : 1; }
+
+    document.querySelectorAll('thead th').forEach((th, i) => {
+      th.classList.remove('sort-asc', 'sort-desc');
+      if (i === col) th.classList.add(sortDir === 1 ? 'sort-asc' : 'sort-desc');
+    });
+
+    filtrarTabla();
+  };
+
+  /* ── Render table ── */
+  function sortedData(data) {
+    const keys = ['nombre','producto','cantidad','puerto','frecuencia'];
+    const key  = keys[sortCol];
+    return [...data].sort((a,b) => {
+      const A = typeof a[key] === 'string' ? a[key].toLowerCase() : a[key];
+      const B = typeof b[key] === 'string' ? b[key].toLowerCase() : b[key];
+      return A < B ? -sortDir : A > B ? sortDir : 0;
+    });
+  }
+
+  const maxCantidad = () => Math.max(...allData.map(d => d.cantidad));
+
+  function freqClass(f) {
+    const map = { mensual:'freq-mensual', bimestral:'freq-bimestral', trimestral:'freq-trimestral', ocasional:'freq-ocasional' };
+    return 'badge-freq ' + (map[f.toLowerCase()] || '');
+  }
+
+  function renderTable(data) {
+    const tbody   = document.getElementById('tablaDatos');
+    const maxVol  = maxCantidad();
+    tbody.innerHTML = '';
+
+    if (!data.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-3)">Sin resultados para los filtros actuales.</td></tr>';
+      document.getElementById('resultCount').textContent = '0 registros';
+      document.getElementById('footerInfo').textContent = 'Sin resultados';
+      return;
+    }
+
+    const sorted = sortedData(data);
+    sorted.forEach((d, i) => {
+      const esEstrategico = d.cantidad >= 100000;
+      const pct = Math.round((d.cantidad / maxVol) * 100);
+      const prodClase = d.producto.toLowerCase() === 'metalurgico'
+        ? 'product-tag product-metalurgico'
+        : 'product-tag product-termico';
+
+      const tr = document.createElement('tr');
+      tr.style.animationDelay = `${i * 40}ms`;
+      tr.innerHTML = `
+        <td>
+          <div class="buyer-name">${d.nombre}</div>
+          <div class="buyer-country">🌍 ${d.pais}</div>
+        </td>
+        <td><span class="${prodClase}">${d.producto}</span></td>
+        <td>
+          <div class="vol-cell">
+            <div class="vol-num">${fmt(d.cantidad)}</div>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        </td>
+        <td>${d.puerto}</td>
+        <td><span class="${freqClass(d.frecuencia)}">${d.frecuencia}</span></td>
+        <td>
+          ${esEstrategico
+            ? '<span class="badge-estrategico">🔥 Estratégico</span>'
+            : '<span class="badge-regular">— Regular</span>'
+          }
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const n = sorted.length;
+    document.getElementById('resultCount').textContent = `${n} registro${n !== 1 ? 's' : ''}`;
+    document.getElementById('footerInfo').textContent  = `Mostrando ${n} de ${allData.length} compradores`;
+  }
+
+  /* ── KPIs ── */
+  function actualizarKPIs(data) {
+    const total   = data.length;
+    const volumen = data.reduce((s,d) => s+d.cantidad, 0);
+    const prom    = total ? Math.round(volumen/total) : 0;
+    const estrat  = data.filter(d => d.cantidad >= 100000).length;
+    const maxVol  = 1925000; // reference max
+
+    animateCounter('totalClientes', total);
+    animateCounter('volumenTotal',  volumen, true);
+    animateCounter('promedio',      prom, true);
+    animateCounter('estrategicos',  estrat);
+
+    setTimeout(() => {
+      document.getElementById('bar1').style.width = `${(total/10)*100}%`;
+      document.getElementById('bar2').style.width = `${(volumen/maxVol)*100}%`;
+      document.getElementById('bar3').style.width = `${Math.min((prom/500000)*100, 100)}%`;
+      document.getElementById('bar4').style.width = `${(estrat/total)*100}%`;
+    }, 200);
+  }
+
+  function animateCounter(id, target, format=false) {
+    const el = document.getElementById(id);
+    const steps = 50, interval = 800/steps;
+    let cur = 0;
+    const step = target/steps;
+    const t = setInterval(() => {
+      cur = Math.min(cur+step, target);
+      el.textContent = format ? fmt(Math.round(cur)) : Math.round(cur);
+      if (cur >= target) clearInterval(t);
+    }, interval);
+  }
+
+  /* ── Donut Chart ── */
+  function renderDonut(data) {
+    const termico     = data.filter(d => d.producto.toLowerCase() === 'termico').reduce((s,d) => s+d.cantidad, 0);
+    const metalurgico = data.filter(d => d.producto.toLowerCase() === 'metalurgico').reduce((s,d) => s+d.cantidad, 0);
+    const total       = termico + metalurgico;
+
+    const svg    = document.getElementById('donutSvg');
+    const legend = document.getElementById('donutLegend');
+    const cx = 60, cy = 60, r = 44, stroke = 20;
+    const circ = 2 * Math.PI * r;
+    const tPct = termico / total;
+
+    svg.innerHTML = `
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+        stroke="rgba(255,255,255,0.06)" stroke-width="${stroke}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+        stroke="#ffa726" stroke-width="${stroke}"
+        stroke-dasharray="${circ * tPct} ${circ * (1-tPct)}"
+        stroke-dashoffset="${circ * 0.25}"
+        style="transition:stroke-dasharray 1s ease"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+        stroke="#4fc3f7" stroke-width="${stroke}"
+        stroke-dasharray="${circ * (1-tPct)} ${circ * tPct}"
+        stroke-dashoffset="${circ * (0.25 - tPct)}"
+        style="transition:stroke-dasharray 1s ease"/>
+      <text x="${cx}" y="${cy-4}" text-anchor="middle"
+        font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#f0f4f8">
+        ${Math.round(tPct*100)}%
+      </text>
+      <text x="${cx}" y="${cy+12}" text-anchor="middle"
+        font-family="Inter,sans-serif" font-size="8.5" fill="#8899aa">Térmico
+      </text>
+    `;
+
+    legend.innerHTML = `
+      <div class="donut-legend-item">
+        <div class="donut-dot" style="background:#ffa726"></div>
+        <span class="donut-legend-label">Térmico</span>
+        <span class="donut-legend-val">${fmt(termico)} MT</span>
+      </div>
+      <div class="donut-legend-item">
+        <div class="donut-dot" style="background:#4fc3f7"></div>
+        <span class="donut-legend-label">Metalúrgico</span>
+        <span class="donut-legend-val">${fmt(metalurgico)} MT</span>
+      </div>
+      <div class="donut-legend-item" style="margin-top:6px;border-top:1px solid var(--border);padding-top:10px">
+        <div class="donut-dot" style="background:var(--text-3)"></div>
+        <span class="donut-legend-label">Total</span>
+        <span class="donut-legend-val">${fmt(total)} MT</span>
+      </div>
+    `;
+  }
+
+  /* ── Bar Chart ── */
+  function renderBarChart(data) {
+    const top5  = [...data].sort((a,b)=>b.cantidad-a.cantidad).slice(0,5);
+    const maxV  = top5[0]?.cantidad || 1;
+    const el    = document.getElementById('barChart');
+    el.innerHTML = top5.map(d => `
+      <div class="bar-row">
+        <div class="bar-name" title="${d.nombre}">${d.nombre.split(' ')[0]}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:0%" data-target="${Math.round((d.cantidad/maxV)*100)}"></div>
+        </div>
+        <div class="bar-val">${fmt(d.cantidad)}</div>
+      </div>
+    `).join('');
+
+    // Animate bars after render
+    setTimeout(() => {
+      el.querySelectorAll('.bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.target + '%';
+      });
+    }, 80);
+  }
+
+  /* ── Filtro & Búsqueda ── */
+  window.setFiltro = function(filtro, btn) {
+    filtroActivo = filtro;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filtrarTabla();
+  };
+
+  window.filtrarTabla = function() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    let data = allData;
+
+    if (filtroActivo === 'estrategico') data = data.filter(d => d.cantidad >= 100000);
+    else if (filtroActivo === 'termico')     data = data.filter(d => d.producto.toLowerCase() === 'termico');
+    else if (filtroActivo === 'metalurgico') data = data.filter(d => d.producto.toLowerCase() === 'metalurgico');
+
+    if (q) data = data.filter(d =>
+      d.nombre.toLowerCase().includes(q) ||
+      d.pais.toLowerCase().includes(q)   ||
+      d.producto.toLowerCase().includes(q) ||
+      d.puerto.toLowerCase().includes(q)
+    );
+
+    renderTable(data);
+  };
+
+  /* ── Export CSV ── */
+  window.exportCSV = function() {
+    const headers = ['Nombre','País','Producto','Cantidad MT','Puerto','Frecuencia','Clasificación'];
+    const rows    = allData.map(d => [
+      d.nombre, d.pais, d.producto, d.cantidad, d.puerto, d.frecuencia,
+      d.cantidad >= 100000 ? 'Estratégico' : 'Regular'
+    ]);
+    const csv = [headers, ...rows].map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+    const a   = document.createElement('a');
+    a.href     = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + csv);
+    a.download = `antigravity-compradores-${now.toISOString().slice(0,10)}.csv`;
+    a.click();
+  };
+
+  /* ── Carga ── */
+  async function cargarDatos() {
+    if (USE_FIREBASE) {
+      try {
+        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
+        const { getFirestore, collection, getDocs } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+        const app      = initializeApp(firebaseConfig);
+        const db       = getFirestore(app);
+        const snapshot = await getDocs(collection(db, 'compradores'));
+        allData = snapshot.docs.map(doc => doc.data());
+      } catch(err) {
+        console.error('Firebase error:', err);
+        allData = DEMO_DATA;
+      }
+    } else {
+      await new Promise(r => setTimeout(r, 500));
+      allData = DEMO_DATA;
+    }
+
+    // Init sort indicator
+    document.querySelector('thead th[data-col="2"]').classList.add('sort-desc');
+
+    actualizarKPIs(allData);
+    renderTable(allData);
+    renderDonut(allData);
+    renderBarChart(allData);
+  }
+
+  cargarDatos();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity | B2B Coal Trading Dashboard</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">AG</div>
+                <h2 class="logo-text">ANTIGRAVITY</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" id="navDashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" id="navSimulador">
+                    <i data-lucide="calculator"></i>
+                    <span>Simulador</span>
+                </a>
+                <a href="#" class="nav-item" id="navCompradores">
+                    <i data-lucide="users"></i>
+                    <span>Compradores</span>
+                </a>
+                <a href="#" class="nav-item" id="navLogistica">
+                    <i data-lucide="ship"></i>
+                    <span>Logística</span>
+                </a>
+                <a href="#" class="nav-item" id="navCotizaciones">
+                    <i data-lucide="file-text"></i>
+                    <span>Cotizaciones</span>
+                </a>
+                <a href="#" class="nav-item" id="navConfiguracion">
+                    <i data-lucide="settings"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div class="user-info">
+                        <span class="user-name">Admin Antigravity</span>
+                        <span class="user-role">Trader Senior</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- DASHBOARD VIEW -->
+            <div id="dashboardView">
+                <header class="top-header">
+                    <div class="header-left">
+                        <h1>Trade <span class="accent-text">Intelligence</span></h1>
+                        <p class="subtitle">Monitoreo de compradores internacionales de carbón</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="search-bar">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar cliente, puerto o país...">
+                        </div>
+                        <button class="btn-primary" id="btnOpenRegister">
+                            <i data-lucide="plus"></i>
+                            Nuevo Registro
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Metrics Overview -->
+                <section class="metrics-grid" aria-label="Métricas generales">
+                    <div class="metric-card">
+                        <div class="metric-icon buyers">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-label">Total Compradores</span>
+                            <h3 id="totalBuyers">0</h3>
+                            <span class="metric-trend positive">+12% vs mes anterior</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon volume">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-label">Volumen Total (MT)</span>
+                            <h3 id="totalVolume">0</h3>
+                            <span class="metric-trend positive">+8.4% demanda global</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon average">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-label">Promedio por Cliente</span>
+                            <h3 id="avgVolume">0 MT</h3>
+                            <span class="metric-trend neutral">Estable</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon strategic">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-label">Clientes Estratégicos</span>
+                            <h3 id="strategicClients">0</h3>
+                            <span class="metric-trend neon">Top Tier</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-section" aria-label="Gráficos de demanda y distribución">
+                    <div class="chart-container large">
+                        <div class="chart-header">
+                            <h3>Proyección de Demanda Global</h3>
+                            <div class="chart-actions">
+                                <select id="timeRange">
+                                    <option value="6m">Últimos 6 meses</option>
+                                    <option value="1y">1 año</option>
+                                </select>
+                            </div>
+                        </div>
+                        <canvas id="demandChart"></canvas>
+                    </div>
+                    <div class="chart-container small">
+                        <div class="chart-header">
+                            <h3>Distribución Regional</h3>
+                        </div>
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Dynamic Table Section -->
+                <section class="data-section" aria-labelledby="buyers-table-heading">
+                    <div class="section-header">
+                        <h3 id="buyers-table-heading">Registro Detallado de Compradores</h3>
+                        <div class="filters">
+                            <button class="filter-btn active">Todos</button>
+                            <button class="filter-btn">Térmico</button>
+                            <button class="filter-btn">Metalúrgico</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="buyersTable">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Producto</th>
+                                    <th>Cantidad (MT)</th>
+                                    <th>Puerto Destino</th>
+                                    <th>Frecuencia</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="buyersTableBody">
+                                <!-- JS will populate this -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SIMULATOR VIEW -->
+            <div id="simulatorView" class="hidden">
+                <header class="top-header">
+                    <div class="header-left">
+                        <h2>Advanced <span class="accent-text">Simulator</span></h2>
+                        <p class="subtitle">Análisis financiero de escenarios multi-variable para Antigravity</p>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn-primary" onclick="resetSim()">
+                            <i data-lucide="refresh-cw"></i>
+                            Reiniciar Escenarios
+                        </button>
+                    </div>
+                </header>
+
+                <div class="simulator-layout">
+                    <!-- Inputs Side -->
+                    <div class="sim-panel inputs">
+                        <div class="sim-group glass-card">
+                            <h3><i data-lucide="package"></i> Parámetros de Operación</h3>
+                            <div class="input-grid">
+                                <div class="input-field">
+                                    <label>Precio de Venta ($/MT)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="dollar-sign" class="input-icon"></i>
+                                        <input type="number" id="sim_precio" value="120" placeholder="0.00">
+                                    </div>
+                                </div>
+                                <div class="input-field">
+                                    <label>Costo en Origen ($/MT)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="tag" class="input-icon"></i>
+                                        <input type="number" id="sim_costo" value="65" placeholder="0.00">
+                                    </div>
+                                </div>
+                                <div class="input-field">
+                                    <label>Flete Logístico ($/MT)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="truck" class="input-icon"></i>
+                                        <input type="number" id="sim_flete" value="25" placeholder="0.00">
+                                    </div>
+                                </div>
+                                <div class="input-field">
+                                    <label>Volumen Total (MT)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="layers" class="input-icon"></i>
+                                        <input type="number" id="sim_volumen" value="50000" placeholder="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sim-group glass-card">
+                            <h3><i data-lucide="trending-up"></i> Variaciones Proyectadas</h3>
+                            <div class="input-grid">
+                                <div class="input-field">
+                                    <label>Variación de Precio (%)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="percent" class="input-icon"></i>
+                                        <input type="number" id="sim_precioVar" value="-10" step="1">
+                                    </div>
+                                </div>
+                                <div class="input-field">
+                                    <label>Variación de Flete (%)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="percent" class="input-icon"></i>
+                                        <input type="number" id="sim_fleteVar" value="20" step="1">
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="hint">Define el impacto porcentual para los escenarios optimistas y pesimistas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Results Side -->
+                    <div class="sim-panel results">
+                        <div class="scenario-grid">
+                            <!-- Scenario Card: Optimista -->
+                            <div class="card scenario optimista glass-card">
+                                <div class="card-tag">Maximize</div>
+                                <h3>Optimista</h3>
+                                <div class="res-item">
+                                    <span>Margen Neto:</span>
+                                    <strong id="opt_margen" class="counter">$0</strong>
+                                </div>
+                                <div class="res-item">
+                                    <span>Margen (%):</span>
+                                    <strong id="opt_pct">0%</strong>
+                                </div>
+                                <div class="flow-container">
+                                    <span class="flow-label">Distribución de Flujo</span>
+                                    <div id="opt_flow" class="flow-details"></div>
+                                </div>
+                            </div>
+
+                            <!-- Scenario Card: Base -->
+                            <div class="card scenario base active glass-card">
+                                <div class="card-tag">Referencia</div>
+                                <h3>Caso Base</h3>
+                                <div class="res-item">
+                                    <span>Margen Neto:</span>
+                                    <strong id="base_margen" class="counter">$0</strong>
+                                </div>
+                                <div class="res-item">
+                                    <span>Margen (%):</span>
+                                    <strong id="base_pct">0%</strong>
+                                </div>
+                                <div class="flow-container">
+                                    <span class="flow-label">Distribución de Flujo</span>
+                                    <div id="base_flow" class="flow-details"></div>
+                                </div>
+                            </div>
+
+                            <!-- Scenario Card: Pesimista -->
+                            <div class="card scenario pesimista glass-card">
+                                <div class="card-tag">Risk</div>
+                                <h3>Pesimista</h3>
+                                <div class="res-item">
+                                    <span>Margen Neto:</span>
+                                    <strong id="pes_margen" class="counter">$0</strong>
+                                </div>
+                                <div class="res-item">
+                                    <span>Margen (%):</span>
+                                    <strong id="pes_pct">0%</strong>
+                                </div>
+                                <div class="flow-container">
+                                    <span class="flow-label">Distribución de Flujo</span>
+                                    <div id="pes_flow" class="flow-details"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart Comparison -->
+                        <div class="chart-container sim-chart glass-card">
+                            <div class="chart-header">
+                                <h3>Análisis Comparativo de Margen</h3>
+                            </div>
+                            <div class="canvas-wrapper">
+                                <canvas id="scenarioChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- COMPRADORES VIEW -->
+            <div id="compradoresView" class="hidden">
+                <header class="top-header">
+                    <div class="header-left">
+                        <h2>Directorio de <span class="accent-text">Compradores</span></h2>
+                        <p class="subtitle">Base de datos centralizada de clientes y relaciones comerciales</p>
+                    </div>
+                </header>
+
+                <section class="data-section" aria-labelledby="directory-heading">
+                    <div class="section-header">
+                        <div class="header-filters">
+                            <div class="search-bar">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="dirSearchInput" placeholder="Filtrar por nombre, país o puerto...">
+                            </div>
+                            <div class="filters">
+                                <button class="filter-dir-btn active" data-type="Todos">Todos</button>
+                                <button class="filter-dir-btn" data-type="Térmico">Térmico</button>
+                                <button class="filter-dir-btn" data-type="Metalúrgico">Metalúrgico</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="directoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha Reg.</th>
+                                    <th>Cliente</th>
+                                    <th>Producto</th>
+                                    <th>Volumen (MT)</th>
+                                    <th>Puerto Destino</th>
+                                    <th>Frecuencia</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="directoryTableBody">
+                                <!-- JS will populate this -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Buyer Detail Panel -->
+                <section id="buyerDetailPanel" class="buyer-detail-panel hidden">
+                    <div class="detail-header">
+                        <h3><i data-lucide="building-2"></i> <span id="detailCompanyTitle">—</span></h3>
+                        <button class="btn-sm btn-secondary" id="btnCloseDetail">✕ Cerrar</button>
+                    </div>
+
+                    <div class="detail-grid">
+                        <!-- Company Info Card -->
+                        <div class="detail-card glass-card">
+                            <h4><i data-lucide="briefcase"></i> Datos de la Empresa</h4>
+                            <div class="detail-fields">
+                                <div class="detail-field">
+                                    <label>Nombre Empresa</label>
+                                    <div class="editable-row">
+                                        <span class="field-value" id="det_companyName">—</span>
+                                        <button class="btn-edit-field" data-field="name" title="Modificar"><i data-lucide="pencil"></i></button>
+                                    </div>
+                                </div>
+                                <div class="detail-field">
+                                    <label>Correo Empresa</label>
+                                    <div class="editable-row">
+                                        <span class="field-value" id="det_companyEmail">—</span>
+                                        <button class="btn-edit-field" data-field="companyEmail" title="Modificar"><i data-lucide="pencil"></i></button>
+                                    </div>
+                                </div>
+                                <div class="detail-field">
+                                    <label>País</label>
+                                    <div class="editable-row">
+                                        <span class="field-value" id="det_companyCountry">—</span>
+                                        <button class="btn-edit-field" data-field="country" title="Modificar"><i data-lucide="pencil"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Representative Info Card -->
+                        <div class="detail-card glass-card">
+                            <h4><i data-lucide="user-check"></i> Representante Legal</h4>
+                            <div class="detail-fields">
+                                <div class="detail-field">
+                                    <label>Nombre Completo</label>
+                                    <div class="editable-row">
+                                        <span class="field-value" id="det_repName">—</span>
+                                        <button class="btn-edit-field" data-field="repName" title="Modificar"><i data-lucide="pencil"></i></button>
+                                    </div>
+                                </div>
+                                <div class="detail-field">
+                                    <label>Correo Electrónico</label>
+                                    <div class="editable-row">
+                                        <span class="field-value" id="det_repEmail">—</span>
+                                        <button class="btn-edit-field" data-field="repEmail" title="Modificar"><i data-lucide="pencil"></i></button>
+                                    </div>
+                                </div>
+                                <div class="detail-field">
+                                    <label>Teléfono</label>
+                                    <div class="editable-row">
+                                        <span class="field-value" id="det_repPhone">—</span>
+                                        <button class="btn-edit-field" data-field="repPhone" title="Modificar"><i data-lucide="pencil"></i></button>
+                                    </div>
+                                </div>
+                                <div class="detail-field">
+                                    <label>País</label>
+                                    <div class="editable-row">
+                                        <span class="field-value" id="det_repCountry">—</span>
+                                        <button class="btn-edit-field" data-field="repCountry" title="Modificar"><i data-lucide="pencil"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- LOGISTICA VIEW -->
+            <div id="logisticaView" class="hidden">
+                <header class="top-header">
+                    <div class="header-left">
+                        <h2>Operación <span class="accent-text">Logística</span></h2>
+                        <p class="subtitle">Seguimiento de embarques y estados de puerto en tiempo real</p>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn-primary" id="btnNewShipment">
+                            <i data-lucide="plus"></i>
+                            Nuevo Embarque
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Logistics KPIs -->
+                <section class="metrics-grid metrics-grid--spaced" aria-label="KPIs de logística">
+                    <div class="metric-card">
+                        <div class="metric-icon volume"><i data-lucide="anchor"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Embarques Activos</span>
+                            <h3 id="activeShipments">0</h3>
+                            <span class="metric-trend positive">En tránsito</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon buyers"><i data-lucide="package"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Toneladas en Ruta</span>
+                            <h3 id="tonsInTransit">0 MT</h3>
+                            <span class="metric-trend positive">Carga viva</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon strategic"><i data-lucide="check-circle"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Entregados (Mes)</span>
+                            <h3 id="deliveredMonth">0</h3>
+                            <span class="metric-trend positive">Completados</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Shipments Table -->
+                <section class="data-section" aria-labelledby="shipments-heading">
+                    <div class="section-header">
+                        <h3 id="shipments-heading" class="section-title">Registro de Embarques</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="shipmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Origen</th>
+                                    <th>Destino</th>
+                                    <th>Volumen</th>
+                                    <th>Fecha Salida</th>
+                                    <th>ETA</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shipmentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COTIZACIONES VIEW -->
+            <div id="cotizacionesView" class="hidden">
+                <header class="top-header">
+                    <div class="header-left">
+                        <h2>Gestión de <span class="accent-text">Cotizaciones</span></h2>
+                        <p class="subtitle">Histórico de ofertas y negociaciones activas</p>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn-primary" id="btnNewQuote">
+                            <i data-lucide="plus"></i>
+                            Nueva Cotización
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Quote KPIs -->
+                <section class="metrics-grid metrics-grid--spaced" aria-label="KPIs de cotizaciones">
+                    <div class="metric-card">
+                        <div class="metric-icon volume"><i data-lucide="file-text"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Cotizaciones Activas</span>
+                            <h3 id="activeQuotes">0</h3>
+                            <span class="metric-trend positive">Pendientes</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon buyers"><i data-lucide="check-circle"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Aprobadas</span>
+                            <h3 id="approvedQuotes">0</h3>
+                            <span class="metric-trend positive">Cerradas</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon strategic"><i data-lucide="dollar-sign"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Valor Total Activo</span>
+                            <h3 id="totalQuoteValue">$0</h3>
+                            <span class="metric-trend positive">En negociación</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quotes Table -->
+                <section class="data-section" aria-labelledby="quotes-heading">
+                    <div class="section-header">
+                        <h3 id="quotes-heading" class="section-title">Registro de Cotizaciones</h3>
+                    </div>
+                    <div class="quote-filters">
+                        <button class="quote-filter-btn active" data-filter="Todos">Todos <span class="filter-count" id="countAll">0</span></button>
+                        <button class="quote-filter-btn" data-filter="Pendiente">Pendiente <span class="filter-count count-pending" id="countPendiente">0</span></button>
+                        <button class="quote-filter-btn" data-filter="Aprobada">Aprobada <span class="filter-count count-approved" id="countAprobada">0</span></button>
+                        <button class="quote-filter-btn" data-filter="Rechazada">Rechazada <span class="filter-count count-rejected" id="countRechazada">0</span></button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="quotesTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Cliente</th>
+                                    <th>Producto</th>
+                                    <th>Volumen</th>
+                                    <th>Precio ($/MT)</th>
+                                    <th>Valor Total</th>
+                                    <th>Validez</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quotesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- CONFIGURACION VIEW -->
+            <div id="configuracionView" class="hidden">
+                <header class="top-header">
+                    <div class="header-left">
+                        <h2>Panel de <span class="accent-text">Configuración</span></h2>
+                        <p class="subtitle">Ajustes de sistema y preferencias de usuario</p>
+                    </div>
+                </header>
+
+                <div class="config-grid">
+
+                    <!-- Language Selector Card -->
+                    <section class="config-card glass-card lang-card" style="grid-column: 1 / -1;" aria-labelledby="lang-card-title">
+                        <h3 id="lang-card-title"><i data-lucide="globe"></i> <span id="langCardTitle">Idioma de la Aplicación</span></h3>
+                        <p class="lang-card-sub" id="langCardSub">Selecciona el idioma de la interfaz</p>
+                        <div class="lang-grid">
+                            <button class="lang-btn active" data-lang="es" id="langBtn_es" onclick="applyLanguage('es')">
+                                <span class="lang-flag">🇪🇸</span>
+                                <span class="lang-name">Español</span>
+                                <span class="lang-check"><i data-lucide="check"></i></span>
+                            </button>
+                            <button class="lang-btn" data-lang="en" id="langBtn_en" onclick="applyLanguage('en')">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span class="lang-name">English</span>
+                                <span class="lang-check"><i data-lucide="check"></i></span>
+                            </button>
+                            <button class="lang-btn" data-lang="fr" id="langBtn_fr" onclick="applyLanguage('fr')">
+                                <span class="lang-flag">🇫🇷</span>
+                                <span class="lang-name">Français</span>
+                                <span class="lang-check"><i data-lucide="check"></i></span>
+                            </button>
+                            <button class="lang-btn" data-lang="pt" id="langBtn_pt" onclick="applyLanguage('pt')">
+                                <span class="lang-flag">🇧🇷</span>
+                                <span class="lang-name">Português</span>
+                                <span class="lang-check"><i data-lucide="check"></i></span>
+                            </button>
+                        </div>
+                    </section>
+                    <!-- Profile Card -->
+                    <section class="config-card glass-card">
+                        <h3><i data-lucide="user"></i> Perfil de Usuario</h3>
+                        <div class="config-form">
+                            <div class="input-field">
+                                <label>Nombre Completo</label>
+                                <input type="text" id="cfg_name" value="Admin Antigravity">
+                            </div>
+                            <div class="input-field">
+                                <label>Correo Electrónico</label>
+                                <input type="email" id="cfg_email" value="admin@antigravity.com">
+                            </div>
+                            <div class="input-field">
+                                <label>Rol</label>
+                                <select id="cfg_role">
+                                    <option value="Trader Senior" selected>Trader Senior</option>
+                                    <option value="Analista">Analista</option>
+                                    <option value="Gerente">Gerente</option>
+                                    <option value="Administrador">Administrador</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary" id="btnSaveProfile">Guardar Perfil</button>
+                        </div>
+                    </section>
+
+                    <!-- Preferences Card -->
+                    <section class="config-card glass-card">
+                        <h3><i data-lucide="sliders"></i> Preferencias del Sistema</h3>
+                        <div class="config-form">
+                            <div class="toggle-row">
+                                <span>Modo Oscuro</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="cfg_darkmode" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-row">
+                                <span>Notificaciones por Email</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="cfg_notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-row">
+                                <span>Alertas de Precio</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="cfg_pricealerts">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="input-field">
+                                <label>Moneda por Defecto</label>
+                                <select id="cfg_currency">
+                                    <option value="USD" selected>USD - Dólar Estadounidense</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="COP">COP - Peso Colombiano</option>
+                                </select>
+                            </div>
+                            <div class="input-field">
+                                <label>Umbral Estratégico (MT)</label>
+                                <input type="number" id="cfg_threshold" value="100000">
+                            </div>
+                            <button class="btn-primary" id="btnSavePrefs">Guardar Preferencias</button>
+                        </div>
+                    </section>
+
+                    <!-- API/Integration Card -->
+                    <section class="config-card glass-card" style="grid-column: 1 / -1;">
+                        <h3><i data-lucide="plug"></i> Integraciones</h3>
+                        <div class="integrations-grid">
+
+                            <!-- Firebase Firestore -->
+                            <div class="integration-item">
+                                <div class="integration-info">
+                                    <div class="int-name-row">
+                                        <span class="int-icon firebase-icon">🔥</span>
+                                        <strong>Firebase Firestore</strong>
+                                    </div>
+                                    <span class="text-muted">Base de datos en la nube</span>
+                                </div>
+                                <div class="int-actions">
+                                    <span class="status-badge pending" id="badge_firebase">Pendiente</span>
+                                    <button class="btn-activate" id="btn_firebase" onclick="toggleIntegration('firebase')">
+                                        <i data-lucide="zap"></i> Activar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- MarineTraffic -->
+                            <div class="integration-item">
+                                <div class="integration-info">
+                                    <div class="int-name-row">
+                                        <span class="int-icon marine-icon">🚢</span>
+                                        <strong>API MarineTraffic</strong>
+                                    </div>
+                                    <span class="text-muted">Rastreo de buques en tiempo real</span>
+                                </div>
+                                <div class="int-actions">
+                                    <span class="status-badge pending" id="badge_marine">Pendiente</span>
+                                    <button class="btn-activate" id="btn_marine" onclick="toggleIntegration('marine')">
+                                        <i data-lucide="zap"></i> Activar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Google Sheets -->
+                            <div class="integration-item">
+                                <div class="integration-info">
+                                    <div class="int-name-row">
+                                        <span class="int-icon sheets-icon">📊</span>
+                                        <strong>Google Sheets Export</strong>
+                                    </div>
+                                    <span class="text-muted">Exportación automática de reportes</span>
+                                </div>
+                                <div class="int-actions">
+                                    <span class="status-badge pending" id="badge_sheets">Pendiente</span>
+                                    <button class="btn-activate" id="btn_sheets" onclick="toggleIntegration('sheets')">
+                                        <i data-lucide="zap"></i> Activar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Cloudflare -->
+                            <div class="integration-item cloudflare-item">
+                                <div class="integration-info">
+                                    <div class="int-name-row">
+                                        <span class="int-icon cf-icon">⚡</span>
+                                        <a href="https://www.cloudflare.com/es-es/" target="_blank" rel="noopener noreferrer" class="integration-link">
+                                            <strong>Cloudflare</strong>
+                                        </a>
+                                    </div>
+                                    <span class="text-muted">CDN, seguridad y servicios de red global</span>
+                                </div>
+                                <div class="int-actions">
+                                    <span class="status-badge pending" id="badge_cloudflare">Pendiente</span>
+                                    <button class="btn-activate cloudflare-btn" id="btn_cloudflare" onclick="toggleIntegration('cloudflare')">
+                                        <i data-lucide="zap"></i> Activar
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- Staff Registry -->
+                    <section class="config-card glass-card" style="grid-column: 1 / -1;">
+                        <div class="staff-header">
+                            <h3><i data-lucide="users"></i> Personal Registrado</h3>
+                            <button class="btn-primary btn-sm" id="btnNewStaff">
+                                <i data-lucide="user-plus"></i>
+                                Nuevo Personal
+                            </button>
+                        </div>
+                        <div class="staff-metrics">
+                            <div class="staff-metric-item">
+                                <span class="staff-metric-value" id="totalStaff">0</span>
+                                <span class="staff-metric-label">Total Personal</span>
+                            </div>
+                            <div class="staff-metric-item">
+                                <span class="staff-metric-value" id="activeStaff">0</span>
+                                <span class="staff-metric-label">Activos</span>
+                            </div>
+                            <div class="staff-metric-item">
+                                <span class="staff-metric-value" id="deptCount">0</span>
+                                <span class="staff-metric-label">Vacantes</span>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="staffTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre Completo</th>
+                                        <th>Cargo</th>
+                                        <th>Departamento</th>
+                                        <th>Email</th>
+                                        <th>Fecha de Ingreso</th>
+                                        <th>Fecha de Baja</th>
+                                        <th>Estado</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staffTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- REGISTRATION MODAL -->
+    <div id="registrationModal" class="modal-overlay hidden">
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h2><i data-lucide="user-plus"></i> Nuevo Registro de Comprador</h2>
+                <button class="close-modal" id="btnCloseRegister">&times;</button>
+            </div>
+            <form id="registrationForm" class="modal-body">
+                <div class="input-grid-modal">
+                    <div class="input-field">
+                        <label>Nombre del Cliente</label>
+                        <input type="text" id="reg_name" required placeholder="Ej: Global Energy Corp">
+                    </div>
+                    <div class="input-field">
+                        <label>País</label>
+                        <input type="text" id="reg_country" required placeholder="Ej: China">
+                    </div>
+                    <div class="input-field">
+                        <label>Tipo de Producto</label>
+                        <select id="reg_type" required>
+                            <option value="Térmico">Carbón Térmico</option>
+                            <option value="Metalúrgico">Carbón Metalúrgico</option>
+                        </select>
+                    </div>
+                    <div class="input-field">
+                        <label>Volumen Mensual (MT)</label>
+                        <input type="number" id="reg_volume" required placeholder="0">
+                    </div>
+                    <div class="input-field">
+                        <label>Puerto Principal</label>
+                        <input type="text" id="reg_port" required placeholder="Ej: Puerto Bolívar">
+                    </div>
+                    <div class="input-field">
+                        <label>Frecuencia</label>
+                        <select id="reg_frequency" required>
+                            <option value="Semanal">Semanal</option>
+                            <option value="Quincenal">Quincenal</option>
+                            <option value="Mensual">Mensual</option>
+                            <option value="Trimestral">Trimestral</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="btnCancelRegister">Cancelar</button>
+                    <button type="submit" class="btn-primary">Registrar Comprador</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- STAFF REGISTRATION MODAL -->
+    <div id="staffModal" class="modal-overlay hidden">
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h2><i data-lucide="user-plus"></i> Registrar Nuevo Personal</h2>
+                <button class="close-modal" id="btnCloseStaff">&times;</button>
+            </div>
+            <form id="staffForm">
+                <div class="modal-body staff-modal-form">
+                    <div class="input-field">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="staff_name" required placeholder="Ej: Juan Pérez">
+                    </div>
+                    <div class="input-field">
+                        <label>Cargo</label>
+                        <select id="staff_position" required>
+                            <option value="Trader Senior">Trader Senior</option>
+                            <option value="Analista Comercial">Analista Comercial</option>
+                            <option value="Gerente de Operaciones">Gerente de Operaciones</option>
+                            <option value="Coordinador Logístico">Coordinador Logístico</option>
+                            <option value="Analista Financiero">Analista Financiero</option>
+                            <option value="Asistente Administrativo">Asistente Administrativo</option>
+                        </select>
+                    </div>
+                    <div class="input-field">
+                        <label>Departamento</label>
+                        <select id="staff_dept" required>
+                            <option value="Comercial">Comercial</option>
+                            <option value="Logística">Logística</option>
+                            <option value="Finanzas">Finanzas</option>
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Administración">Administración</option>
+                        </select>
+                    </div>
+                    <div class="input-field">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="staff_email" required placeholder="correo@antigravity.com">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="btnCancelStaff">Cancelar</button>
+                    <button type="submit" class="btn-primary">Registrar Personal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Placements) -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app.js"></script> -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-firestore.js"></script> -->
+    
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
