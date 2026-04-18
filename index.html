@@ -25,27 +25,27 @@
             <nav class="sidebar-nav">
                 <a href="#" class="nav-item active" id="navDashboard">
                     <i data-lucide="layout-dashboard"></i>
-                    <span>Dashboard</span>
+                    <span data-i18n="nav_dashboard">Dashboard</span>
                 </a>
                 <a href="#" class="nav-item" id="navSimulador">
                     <i data-lucide="calculator"></i>
-                    <span>Simulador</span>
+                    <span data-i18n="nav_simulator">Simulador</span>
                 </a>
                 <a href="#" class="nav-item" id="navCompradores">
                     <i data-lucide="users"></i>
-                    <span>Compradores</span>
+                    <span data-i18n="nav_buyers">Compradores</span>
                 </a>
                 <a href="#" class="nav-item" id="navLogistica">
                     <i data-lucide="ship"></i>
-                    <span>Logística</span>
+                    <span data-i18n="nav_logistics">Logística</span>
                 </a>
                 <a href="#" class="nav-item" id="navCotizaciones">
                     <i data-lucide="file-text"></i>
-                    <span>Cotizaciones</span>
+                    <span data-i18n="nav_quotes">Cotizaciones</span>
                 </a>
                 <a href="#" class="nav-item" id="navConfiguracion">
                     <i data-lucide="settings"></i>
-                    <span>Configuración</span>
+                    <span data-i18n="nav_config">Configuración</span>
                 </a>
             </nav>
             <div class="sidebar-footer">
@@ -53,7 +53,7 @@
                     <div class="avatar">AD</div>
                     <div class="user-info">
                         <span class="user-name">Admin Antigravity</span>
-                        <span class="user-role">Trader Senior</span>
+                        <span class="user-role" data-i18n="user_role">Trader Senior</span>
                     </div>
                 </div>
             </div>
@@ -65,17 +65,17 @@
             <div id="dashboardView">
                 <header class="top-header">
                     <div class="header-left">
-                        <h1>Trade <span class="accent-text">Intelligence</span></h1>
-                        <p class="subtitle">Monitoreo de compradores internacionales de carbón</p>
+                        <h1 data-i18n-html="dash_h1">Trade <span class="accent-text">Intelligence</span></h1>
+                        <p class="subtitle" data-i18n="dash_sub">Monitoreo de compradores internacionales de carbón</p>
                     </div>
                     <div class="header-right">
                         <div class="search-bar">
                             <i data-lucide="search"></i>
-                            <input type="text" id="searchInput" placeholder="Buscar cliente, puerto o país...">
+                            <input type="text" id="searchInput" data-i18n-ph="search_ph" placeholder="Buscar cliente, puerto o país...">
                         </div>
                         <button class="btn-primary" id="btnOpenRegister">
                             <i data-lucide="plus"></i>
-                            Nuevo Registro
+                            <span data-i18n="btn_new_record">Nuevo Registro</span>
                         </button>
                     </div>
                 </header>
@@ -87,9 +87,9 @@
                             <i data-lucide="users"></i>
                         </div>
                         <div class="metric-data">
-                            <span class="metric-label">Total Compradores</span>
+                            <span class="metric-label" data-i18n="metric_buyers">Total Compradores</span>
                             <h3 id="totalBuyers">0</h3>
-                            <span class="metric-trend positive">+12% vs mes anterior</span>
+                            <span class="metric-trend positive" data-i18n="trend_buyers">+12% vs mes anterior</span>
                         </div>
                     </div>
                     <div class="metric-card">
@@ -97,9 +97,9 @@
                             <i data-lucide="activity"></i>
                         </div>
                         <div class="metric-data">
-                            <span class="metric-label">Volumen Total (MT)</span>
+                            <span class="metric-label" data-i18n="metric_volume">Volumen Total (MT)</span>
                             <h3 id="totalVolume">0</h3>
-                            <span class="metric-trend positive">+8.4% demanda global</span>
+                            <span class="metric-trend positive" data-i18n="trend_volume">+8.4% demanda global</span>
                         </div>
                     </div>
                     <div class="metric-card">
@@ -107,9 +107,9 @@
                             <i data-lucide="trending-up"></i>
                         </div>
                         <div class="metric-data">
-                            <span class="metric-label">Promedio por Cliente</span>
+                            <span class="metric-label" data-i18n="metric_avg">Promedio por Cliente</span>
                             <h3 id="avgVolume">0 MT</h3>
-                            <span class="metric-trend neutral">Estable</span>
+                            <span class="metric-trend neutral" data-i18n="trend_avg">Estable</span>
                         </div>
                     </div>
                     <div class="metric-card">
@@ -117,9 +117,9 @@
                             <i data-lucide="award"></i>
                         </div>
                         <div class="metric-data">
-                            <span class="metric-label">Clientes Estratégicos</span>
+                            <span class="metric-label" data-i18n="metric_strategic">Clientes Estratégicos</span>
                             <h3 id="strategicClients">0</h3>
-                            <span class="metric-trend neon">Top Tier</span>
+                            <span class="metric-trend neon" data-i18n="trend_strategic">Top Tier</span>
                         </div>
                     </div>
                 </section>
@@ -128,11 +128,11 @@
                 <section class="charts-section" aria-label="Gráficos de demanda y distribución">
                     <div class="chart-container large">
                         <div class="chart-header">
-                            <h3>Proyección de Demanda Global</h3>
+                            <h3 data-i18n="chart_demand">Proyección de Demanda Global</h3>
                             <div class="chart-actions">
                                 <select id="timeRange">
-                                    <option value="6m">Últimos 6 meses</option>
-                                    <option value="1y">1 año</option>
+                                    <option value="6m" data-i18n="opt_6m">Últimos 6 meses</option>
+                                    <option value="1y" data-i18n="opt_1y">1 año</option>
                                 </select>
                             </div>
                         </div>
@@ -140,7 +140,7 @@
                     </div>
                     <div class="chart-container small">
                         <div class="chart-header">
-                            <h3>Distribución Regional</h3>
+                            <h3 data-i18n="chart_region">Distribución Regional</h3>
                         </div>
                         <canvas id="regionChart"></canvas>
                     </div>
@@ -149,23 +149,23 @@
                 <!-- Dynamic Table Section -->
                 <section class="data-section" aria-labelledby="buyers-table-heading">
                     <div class="section-header">
-                        <h3 id="buyers-table-heading">Registro Detallado de Compradores</h3>
+                        <h3 id="buyers-table-heading" data-i18n="section_buyers_table">Registro Detallado de Compradores</h3>
                         <div class="filters">
-                            <button class="filter-btn active">Todos</button>
-                            <button class="filter-btn">Térmico</button>
-                            <button class="filter-btn">Metalúrgico</button>
+                            <button class="filter-btn active" data-i18n="filter_all">Todos</button>
+                            <button class="filter-btn" data-i18n="filter_thermal">Térmico</button>
+                            <button class="filter-btn" data-i18n="filter_metal">Metalúrgico</button>
                         </div>
                     </div>
                     <div class="table-wrapper">
                         <table id="buyersTable">
                             <thead>
                                 <tr>
-                                    <th>Cliente</th>
-                                    <th>Producto</th>
-                                    <th>Cantidad (MT)</th>
-                                    <th>Puerto Destino</th>
-                                    <th>Frecuencia</th>
-                                    <th>Estado</th>
+                                    <th data-i18n="th_client">Cliente</th>
+                                    <th data-i18n="th_product">Producto</th>
+                                    <th data-i18n="th_qty">Cantidad (MT)</th>
+                                    <th data-i18n="th_port">Puerto Destino</th>
+                                    <th data-i18n="th_freq">Frecuencia</th>
+                                    <th data-i18n="th_status">Estado</th>
                                 </tr>
                             </thead>
                             <tbody id="buyersTableBody">
@@ -180,13 +180,13 @@
             <div id="simulatorView" class="hidden">
                 <header class="top-header">
                     <div class="header-left">
-                        <h2>Advanced <span class="accent-text">Simulator</span></h2>
-                        <p class="subtitle">Análisis financiero de escenarios multi-variable para Antigravity</p>
+                        <h2 data-i18n-html="sim_h2">Advanced <span class="accent-text">Simulator</span></h2>
+                        <p class="subtitle" data-i18n="sim_sub">Análisis financiero de escenarios multi-variable para Antigravity</p>
                     </div>
                     <div class="header-right">
                         <button class="btn-primary" onclick="resetSim()">
                             <i data-lucide="refresh-cw"></i>
-                            Reiniciar Escenarios
+                            <span data-i18n="btn_reset">Reiniciar Escenarios</span>
                         </button>
                     </div>
                 </header>
@@ -195,31 +195,31 @@
                     <!-- Inputs Side -->
                     <div class="sim-panel inputs">
                         <div class="sim-group glass-card">
-                            <h3><i data-lucide="package"></i> Parámetros de Operación</h3>
+                            <h3><i data-lucide="package"></i> <span data-i18n="sim_params">Parámetros de Operación</span></h3>
                             <div class="input-grid">
                                 <div class="input-field">
-                                    <label>Precio de Venta ($/MT)</label>
+                                    <label data-i18n="lbl_price">Precio de Venta ($/MT)</label>
                                     <div class="input-with-icon">
                                         <i data-lucide="dollar-sign" class="input-icon"></i>
                                         <input type="number" id="sim_precio" value="120" placeholder="0.00">
                                     </div>
                                 </div>
                                 <div class="input-field">
-                                    <label>Costo en Origen ($/MT)</label>
+                                    <label data-i18n="lbl_cost">Costo en Origen ($/MT)</label>
                                     <div class="input-with-icon">
                                         <i data-lucide="tag" class="input-icon"></i>
                                         <input type="number" id="sim_costo" value="65" placeholder="0.00">
                                     </div>
                                 </div>
                                 <div class="input-field">
-                                    <label>Flete Logístico ($/MT)</label>
+                                    <label data-i18n="lbl_freight">Flete Logístico ($/MT)</label>
                                     <div class="input-with-icon">
                                         <i data-lucide="truck" class="input-icon"></i>
                                         <input type="number" id="sim_flete" value="25" placeholder="0.00">
                                     </div>
                                 </div>
                                 <div class="input-field">
-                                    <label>Volumen Total (MT)</label>
+                                    <label data-i18n="lbl_volume">Volumen Total (MT)</label>
                                     <div class="input-with-icon">
                                         <i data-lucide="layers" class="input-icon"></i>
                                         <input type="number" id="sim_volumen" value="50000" placeholder="0">
@@ -229,24 +229,24 @@
                         </div>
 
                         <div class="sim-group glass-card">
-                            <h3><i data-lucide="trending-up"></i> Variaciones Proyectadas</h3>
+                            <h3><i data-lucide="trending-up"></i> <span data-i18n="sim_variations">Variaciones Proyectadas</span></h3>
                             <div class="input-grid">
                                 <div class="input-field">
-                                    <label>Variación de Precio (%)</label>
+                                    <label data-i18n="lbl_price_var">Variación de Precio (%)</label>
                                     <div class="input-with-icon">
                                         <i data-lucide="percent" class="input-icon"></i>
                                         <input type="number" id="sim_precioVar" value="-10" step="1">
                                     </div>
                                 </div>
                                 <div class="input-field">
-                                    <label>Variación de Flete (%)</label>
+                                    <label data-i18n="lbl_freight_var">Variación de Flete (%)</label>
                                     <div class="input-with-icon">
                                         <i data-lucide="percent" class="input-icon"></i>
                                         <input type="number" id="sim_fleteVar" value="20" step="1">
                                     </div>
                                 </div>
                             </div>
-                            <p class="hint">Define el impacto porcentual para los escenarios optimistas y pesimistas.</p>
+                            <p class="hint" data-i18n="sim_hint">Define el impacto porcentual para los escenarios optimistas y pesimistas.</p>
                         </div>
                     </div>
 
@@ -255,54 +255,54 @@
                         <div class="scenario-grid">
                             <!-- Scenario Card: Optimista -->
                             <div class="card scenario optimista glass-card">
-                                <div class="card-tag">Maximize</div>
-                                <h3>Optimista</h3>
+                                <div class="card-tag" data-i18n="tag_maximize">Maximize</div>
+                                <h3 data-i18n="scenario_opt">Optimista</h3>
                                 <div class="res-item">
-                                    <span>Margen Neto:</span>
+                                    <span data-i18n="lbl_net_margin">Margen Neto:</span>
                                     <strong id="opt_margen" class="counter">$0</strong>
                                 </div>
                                 <div class="res-item">
-                                    <span>Margen (%):</span>
+                                    <span data-i18n="lbl_margin_pct">Margen (%):</span>
                                     <strong id="opt_pct">0%</strong>
                                 </div>
                                 <div class="flow-container">
-                                    <span class="flow-label">Distribución de Flujo</span>
+                                    <span class="flow-label" data-i18n="lbl_flow_dist">Distribución de Flujo</span>
                                     <div id="opt_flow" class="flow-details"></div>
                                 </div>
                             </div>
 
                             <!-- Scenario Card: Base -->
                             <div class="card scenario base active glass-card">
-                                <div class="card-tag">Referencia</div>
-                                <h3>Caso Base</h3>
+                                <div class="card-tag" data-i18n="tag_reference">Referencia</div>
+                                <h3 data-i18n="scenario_base">Caso Base</h3>
                                 <div class="res-item">
-                                    <span>Margen Neto:</span>
+                                    <span data-i18n="lbl_net_margin">Margen Neto:</span>
                                     <strong id="base_margen" class="counter">$0</strong>
                                 </div>
                                 <div class="res-item">
-                                    <span>Margen (%):</span>
+                                    <span data-i18n="lbl_margin_pct">Margen (%):</span>
                                     <strong id="base_pct">0%</strong>
                                 </div>
                                 <div class="flow-container">
-                                    <span class="flow-label">Distribución de Flujo</span>
+                                    <span class="flow-label" data-i18n="lbl_flow_dist">Distribución de Flujo</span>
                                     <div id="base_flow" class="flow-details"></div>
                                 </div>
                             </div>
 
                             <!-- Scenario Card: Pesimista -->
                             <div class="card scenario pesimista glass-card">
-                                <div class="card-tag">Risk</div>
-                                <h3>Pesimista</h3>
+                                <div class="card-tag" data-i18n="tag_risk">Risk</div>
+                                <h3 data-i18n="scenario_pes">Pesimista</h3>
                                 <div class="res-item">
-                                    <span>Margen Neto:</span>
+                                    <span data-i18n="lbl_net_margin">Margen Neto:</span>
                                     <strong id="pes_margen" class="counter">$0</strong>
                                 </div>
                                 <div class="res-item">
-                                    <span>Margen (%):</span>
+                                    <span data-i18n="lbl_margin_pct">Margen (%):</span>
                                     <strong id="pes_pct">0%</strong>
                                 </div>
                                 <div class="flow-container">
-                                    <span class="flow-label">Distribución de Flujo</span>
+                                    <span class="flow-label" data-i18n="lbl_flow_dist">Distribución de Flujo</span>
                                     <div id="pes_flow" class="flow-details"></div>
                                 </div>
                             </div>
@@ -311,7 +311,7 @@
                         <!-- Chart Comparison -->
                         <div class="chart-container sim-chart glass-card">
                             <div class="chart-header">
-                                <h3>Análisis Comparativo de Margen</h3>
+                                <h3 data-i18n="chart_margin">Análisis Comparativo de Margen</h3>
                             </div>
                             <div class="canvas-wrapper">
                                 <canvas id="scenarioChart"></canvas>

@@ -85,8 +85,16 @@ function applyLanguage(lang) {
         arr.forEach((v, i) => { if (cells[i]) cells[i].textContent = v; });
     };
 
+    // ── 0. data-i18n attribute scanner (NEW - fast, reliable) ──
+    try {
+        qsa('[data-i18n]').forEach(e => { const k = e.getAttribute('data-i18n'); if (t[k] !== undefined) e.textContent = t[k]; });
+        qsa('[data-i18n-html]').forEach(e => { const k = e.getAttribute('data-i18n-html'); if (t[k] !== undefined) e.innerHTML = t[k]; });
+        qsa('[data-i18n-ph]').forEach(e => { const k = e.getAttribute('data-i18n-ph'); if (t[k] !== undefined) e.placeholder = t[k]; });
+    } catch(scanErr) { console.warn('i18n scan error:', scanErr); }
+
     // ── Document language ──────────────────────────────────────
     document.documentElement.lang = lang;
+
 
     // ── Sidebar nav ───────────────────────────────────────────
     qtxt('#navDashboard span',    t.nav_dashboard);
@@ -241,7 +249,11 @@ function applyLanguage(lang) {
     if (qFilterBtns[2]) qFilterBtns[2].firstChild.textContent = t.filter_approved + ' ';
     if (qFilterBtns[3]) qFilterBtns[3].firstChild.textContent = t.filter_rejected + ' ';
     ths('quotesTable', [t.th_date2, t.th_client, t.th_product, t.th_vol, t.th_price, t.th_total, t.th_validity, t.th_status]);
-    renderQuotes(currentQuoteFilter);
+    // FIX: safe currentQuoteFilter — prevents ReferenceError crashing the rest of the function
+    try {
+        const qf = (typeof currentQuoteFilter !== 'undefined') ? currentQuoteFilter : 'todos';
+        renderQuotes(qf);
+    } catch(e) {}
 
     // ── Configuración ─────────────────────────────────────────
     qhtml('#configuracionView h2', t.cfg_h2);
@@ -288,12 +300,18 @@ function applyLanguage(lang) {
         ];
         intItems.forEach((item, i) => {
             if (intKeys[i]) {
-                // Only update strong text for non-link items (Cloudflare has an <a> wrapper)
                 const strongEl = item.querySelector('strong');
                 if (strongEl) strongEl.textContent = intKeys[i][0];
-                item.querySelector('.text-muted').textContent = intKeys[i][1];
+                const mutedEl = item.querySelector('.text-muted');
+                if (mutedEl) mutedEl.textContent = intKeys[i][1];
                 const badge = item.querySelector('.status-badge');
-                if (badge) badge.textContent = t.int_pending;
+                if (badge) {
+                    if (badge.classList.contains('activo')) {
+                        badge.textContent = t.int_active || 'Activo';
+                    } else {
+                        badge.textContent = t.int_pending || 'Pendiente';
+                    }
+                }
             }
         });
     }
@@ -331,9 +349,10 @@ function applyLanguage(lang) {
         btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
 
-    // ── Re-render main table badges with new language ─────────
-    renderTable(buyersData);
-    updateMetrics(buyersData);
+    // ── Re-render tables (all safe) ──────────────────────────
+    try { renderTable(buyersData); }          catch(e) {}
+    try { updateMetrics(buyersData); }         catch(e) {}
+    try { renderStaff(); }                     catch(e) {}
 
     // ── Refresh Lucide icons ──────────────────────────────────
     if (window.lucide) lucide.createIcons();
