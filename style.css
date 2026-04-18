@@ -1752,3 +1752,56 @@ select:focus {
     .help-footer { background: #f8f8f8 !important; border: 1px solid #ddd !important; box-shadow: none !important; }
     .help-footer-item span { color: #666 !important; } .help-footer-item a, .help-footer-item strong { color: #059669 !important; }
 }
+/* ── Help layout override: fix right-side overflow ─────── */
+.help-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: start;
+    min-width: 0;
+}
+
+.help-toc {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.help-sections {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.help-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.help-card-body {
+    overflow-x: auto;
+    min-width: 0;
+}
+
+.help-card-body table {
+    min-width: 0;
+    table-layout: auto;
+    width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.help-card-body td,
+.help-card-body th {
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: 400px;
+}
+
+/* Hide TOC on medium screens, go full-width */
+@media (max-width: 1100px) {
+    .help-layout {
+        grid-template-columns: 1fr;
+    }
+    .help-toc {
+        display: none;
+    }
+}

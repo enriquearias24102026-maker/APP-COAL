@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -809,109 +809,6 @@
                     </section>
                 </div>
             </div>
-        </main>
-    </div>
-
-    <!-- REGISTRATION MODAL -->
-    <div id="registrationModal" class="modal-overlay hidden">
-        <div class="modal-container glass-card">
-            <div class="modal-header">
-                <h2><i data-lucide="user-plus"></i> Nuevo Registro de Comprador</h2>
-                <button class="close-modal" id="btnCloseRegister">&times;</button>
-            </div>
-            <form id="registrationForm" class="modal-body">
-                <div class="input-grid-modal">
-                    <div class="input-field">
-                        <label>Nombre del Cliente</label>
-                        <input type="text" id="reg_name" required placeholder="Ej: Global Energy Corp">
-                    </div>
-                    <div class="input-field">
-                        <label>País</label>
-                        <input type="text" id="reg_country" required placeholder="Ej: China">
-                    </div>
-                    <div class="input-field">
-                        <label>Tipo de Producto</label>
-                        <select id="reg_type" required>
-                            <option value="Térmico">Carbón Térmico</option>
-                            <option value="Metalúrgico">Carbón Metalúrgico</option>
-                        </select>
-                    </div>
-                    <div class="input-field">
-                        <label>Volumen Mensual (MT)</label>
-                        <input type="number" id="reg_volume" required placeholder="0">
-                    </div>
-                    <div class="input-field">
-                        <label>Puerto Principal</label>
-                        <input type="text" id="reg_port" required placeholder="Ej: Puerto Bolívar">
-                    </div>
-                    <div class="input-field">
-                        <label>Frecuencia</label>
-                        <select id="reg_frequency" required>
-                            <option value="Semanal">Semanal</option>
-                            <option value="Quincenal">Quincenal</option>
-                            <option value="Mensual">Mensual</option>
-                            <option value="Trimestral">Trimestral</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-secondary" id="btnCancelRegister">Cancelar</button>
-                    <button type="submit" class="btn-primary">Registrar Comprador</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- STAFF REGISTRATION MODAL -->
-    <div id="staffModal" class="modal-overlay hidden">
-        <div class="modal-container glass-card">
-            <div class="modal-header">
-                <h2><i data-lucide="user-plus"></i> Registrar Nuevo Personal</h2>
-                <button class="close-modal" id="btnCloseStaff">&times;</button>
-            </div>
-            <form id="staffForm">
-                <div class="modal-body staff-modal-form">
-                    <div class="input-field">
-                        <label>Nombre Completo</label>
-                        <input type="text" id="staff_name" required placeholder="Ej: Juan Pérez">
-                    </div>
-                    <div class="input-field">
-                        <label>Cargo</label>
-                        <select id="staff_position" required>
-                            <option value="Trader Senior">Trader Senior</option>
-                            <option value="Analista Comercial">Analista Comercial</option>
-                            <option value="Gerente de Operaciones">Gerente de Operaciones</option>
-                            <option value="Coordinador Logístico">Coordinador Logístico</option>
-                            <option value="Analista Financiero">Analista Financiero</option>
-                            <option value="Asistente Administrativo">Asistente Administrativo</option>
-                        </select>
-                    </div>
-                    <div class="input-field">
-                        <label>Departamento</label>
-                        <select id="staff_dept" required>
-                            <option value="Comercial">Comercial</option>
-                            <option value="Logística">Logística</option>
-                            <option value="Finanzas">Finanzas</option>
-                            <option value="Operaciones">Operaciones</option>
-                            <option value="Administración">Administración</option>
-                        </select>
-                    </div>
-                    <div class="input-field">
-                        <label>Correo Electrónico</label>
-                        <input type="email" id="staff_email" required placeholder="correo@antigravity.com">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-secondary" id="btnCancelStaff">Cancelar</button>
-                    <button type="submit" class="btn-primary">Registrar Personal</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Firebase SDK (Placeholders) -->
-    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app.js"></script> -->
-    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-firestore.js"></script> -->
 
     <!-- ===== AYUDA VIEW ===== -->
     <div id="ayudaView" class="hidden">
@@ -1249,6 +1146,109 @@
         </div>
     </div><!-- end ayudaView -->
 
+        </main>
+    </div>
+
+    <!-- REGISTRATION MODAL -->
+    <div id="registrationModal" class="modal-overlay hidden">
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h2><i data-lucide="user-plus"></i> Nuevo Registro de Comprador</h2>
+                <button class="close-modal" id="btnCloseRegister">&times;</button>
+            </div>
+            <form id="registrationForm" class="modal-body">
+                <div class="input-grid-modal">
+                    <div class="input-field">
+                        <label>Nombre del Cliente</label>
+                        <input type="text" id="reg_name" required placeholder="Ej: Global Energy Corp">
+                    </div>
+                    <div class="input-field">
+                        <label>País</label>
+                        <input type="text" id="reg_country" required placeholder="Ej: China">
+                    </div>
+                    <div class="input-field">
+                        <label>Tipo de Producto</label>
+                        <select id="reg_type" required>
+                            <option value="Térmico">Carbón Térmico</option>
+                            <option value="Metalúrgico">Carbón Metalúrgico</option>
+                        </select>
+                    </div>
+                    <div class="input-field">
+                        <label>Volumen Mensual (MT)</label>
+                        <input type="number" id="reg_volume" required placeholder="0">
+                    </div>
+                    <div class="input-field">
+                        <label>Puerto Principal</label>
+                        <input type="text" id="reg_port" required placeholder="Ej: Puerto Bolívar">
+                    </div>
+                    <div class="input-field">
+                        <label>Frecuencia</label>
+                        <select id="reg_frequency" required>
+                            <option value="Semanal">Semanal</option>
+                            <option value="Quincenal">Quincenal</option>
+                            <option value="Mensual">Mensual</option>
+                            <option value="Trimestral">Trimestral</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="btnCancelRegister">Cancelar</button>
+                    <button type="submit" class="btn-primary">Registrar Comprador</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- STAFF REGISTRATION MODAL -->
+    <div id="staffModal" class="modal-overlay hidden">
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h2><i data-lucide="user-plus"></i> Registrar Nuevo Personal</h2>
+                <button class="close-modal" id="btnCloseStaff">&times;</button>
+            </div>
+            <form id="staffForm">
+                <div class="modal-body staff-modal-form">
+                    <div class="input-field">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="staff_name" required placeholder="Ej: Juan Pérez">
+                    </div>
+                    <div class="input-field">
+                        <label>Cargo</label>
+                        <select id="staff_position" required>
+                            <option value="Trader Senior">Trader Senior</option>
+                            <option value="Analista Comercial">Analista Comercial</option>
+                            <option value="Gerente de Operaciones">Gerente de Operaciones</option>
+                            <option value="Coordinador Logístico">Coordinador Logístico</option>
+                            <option value="Analista Financiero">Analista Financiero</option>
+                            <option value="Asistente Administrativo">Asistente Administrativo</option>
+                        </select>
+                    </div>
+                    <div class="input-field">
+                        <label>Departamento</label>
+                        <select id="staff_dept" required>
+                            <option value="Comercial">Comercial</option>
+                            <option value="Logística">Logística</option>
+                            <option value="Finanzas">Finanzas</option>
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Administración">Administración</option>
+                        </select>
+                    </div>
+                    <div class="input-field">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="staff_email" required placeholder="correo@antigravity.com">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="btnCancelStaff">Cancelar</button>
+                    <button type="submit" class="btn-primary">Registrar Personal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Placeholders) -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app.js"></script> -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-firestore.js"></script> -->
     
     <script src="translations.js"></script>
     <script src="script.js"></script>
