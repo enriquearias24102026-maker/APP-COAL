@@ -90,6 +90,11 @@ const translations = {
     // Language card
     cfg_lang_title: 'Idioma de la Aplicación',
     cfg_lang_sub: 'Selecciona el idioma de la interfaz',
+    // Help section
+    nav_help: 'Ayuda',
+    help_h2: 'Manual de <span class="accent-text">Usuario</span>',
+    help_sub: 'Guía completa de uso de la plataforma Antigravity',
+    btn_export_pdf: 'Exportar PDF',
     // Modals
     modal_buyer_title: 'Nuevo Registro de Comprador',
     lbl_client_name: 'Nombre del Cliente', lbl_client_country: 'País',
@@ -193,6 +198,11 @@ const translations = {
     th_join: 'Join Date', th_exit: 'Exit Date',
     cfg_lang_title: 'Application Language',
     cfg_lang_sub: 'Select the interface language',
+    // Help section
+    nav_help: 'Help',
+    help_h2: 'User <span class="accent-text">Manual</span>',
+    help_sub: 'Complete guide to using the Antigravity platform',
+    btn_export_pdf: 'Export PDF',
     modal_buyer_title: 'New Buyer Record',
     lbl_client_name: 'Client Name', lbl_client_country: 'Country',
     lbl_product_type: 'Product Type', lbl_monthly_vol: 'Monthly Volume (MT)',
@@ -292,6 +302,11 @@ const translations = {
     th_join: "Date d'Entrée", th_exit: 'Date de Sortie',
     cfg_lang_title: "Langue de l'Application",
     cfg_lang_sub: "Sélectionnez la langue de l'interface",
+    // Help section
+    nav_help: 'Aide',
+    help_h2: 'Manuel de <span class="accent-text">l\'Utilisateur</span>',
+    help_sub: 'Guide complet d\'utilisation de la plateforme Antigravity',
+    btn_export_pdf: 'Exporter PDF',
     modal_buyer_title: 'Nouvel Enregistrement Acheteur',
     lbl_client_name: 'Nom du Client', lbl_client_country: 'Pays',
     lbl_product_type: 'Type de Produit', lbl_monthly_vol: 'Volume Mensuel (MT)',
@@ -391,6 +406,11 @@ const translations = {
     th_join: 'Data de Entrada', th_exit: 'Data de Saída',
     cfg_lang_title: 'Idioma da Aplicação',
     cfg_lang_sub: 'Selecione o idioma da interface',
+    // Help section
+    nav_help: 'Ajuda',
+    help_h2: 'Manual do <span class="accent-text">Usuário</span>',
+    help_sub: 'Guia completo de uso da plataforma Antigravity',
+    btn_export_pdf: 'Exportar PDF',
     modal_buyer_title: 'Novo Registro de Comprador',
     lbl_client_name: 'Nome do Cliente', lbl_client_country: 'País',
     lbl_product_type: 'Tipo de Produto', lbl_monthly_vol: 'Volume Mensal (MT)',

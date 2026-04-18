@@ -47,6 +47,10 @@
                     <i data-lucide="settings"></i>
                     <span data-i18n="nav_config">Configuración</span>
                 </a>
+                <a href="#" class="nav-item" id="navAyuda">
+                    <i data-lucide="book-open"></i>
+                    <span data-i18n="nav_help">Ayuda</span>
+                </a>
             </nav>
             <div class="sidebar-footer">
                 <div class="user-profile">
@@ -905,9 +909,346 @@
         </div>
     </div>
 
-    <!-- Firebase SDK (Placements) -->
+    <!-- Firebase SDK (Placeholders) -->
     <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app.js"></script> -->
     <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-firestore.js"></script> -->
+
+    <!-- ===== AYUDA VIEW ===== -->
+    <div id="ayudaView" class="hidden">
+        <header class="top-header">
+            <div class="header-left">
+                <h2 data-i18n-html="help_h2">Manual de <span class="accent-text">Usuario</span></h2>
+                <p class="subtitle" data-i18n="help_sub">Guía completa de uso de la plataforma Antigravity</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-primary" onclick="exportManualPDF()" id="btnExportPDF">
+                    <i data-lucide="file-down"></i>
+                    <span data-i18n="btn_export_pdf">Exportar PDF</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="help-layout">
+            <!-- Table of Contents -->
+            <aside class="help-toc glass-card">
+                <h3><i data-lucide="list"></i> Contenido</h3>
+                <ul class="toc-list">
+                    <li><a href="#help-s1" onclick="return openHelpSection('help-s1')">1. Introducción</a></li>
+                    <li><a href="#help-s2" onclick="return openHelpSection('help-s2')">2. Acceso</a></li>
+                    <li><a href="#help-s3" onclick="return openHelpSection('help-s3')">3. Navegación</a></li>
+                    <li><a href="#help-s4" onclick="return openHelpSection('help-s4')">4. Dashboard</a></li>
+                    <li><a href="#help-s5" onclick="return openHelpSection('help-s5')">5. Simulador</a></li>
+                    <li><a href="#help-s6" onclick="return openHelpSection('help-s6')">6. Compradores</a></li>
+                    <li><a href="#help-s7" onclick="return openHelpSection('help-s7')">7. Logística</a></li>
+                    <li><a href="#help-s8" onclick="return openHelpSection('help-s8')">8. Cotizaciones</a></li>
+                    <li><a href="#help-s9" onclick="return openHelpSection('help-s9')">9. Configuración</a></li>
+                    <li><a href="#help-s10" onclick="return openHelpSection('help-s10')">10. Idioma</a></li>
+                    <li><a href="#help-s11" onclick="return openHelpSection('help-s11')">11. Integraciones</a></li>
+                    <li><a href="#help-s12" onclick="return openHelpSection('help-s12')">12. Glosario</a></li>
+                </ul>
+            </aside>
+
+            <!-- Sections -->
+            <div class="help-sections">
+
+                <!-- S1: Intro -->
+                <div class="help-card glass-card open" id="help-s1">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="info"></i> 1. Introducción</h3>
+                        <i data-lucide="chevron-up" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <p><strong>Antigravity</strong> es una plataforma profesional de gestión B2B especializada en el comercio internacional de carbón. Está diseñada para:</p>
+                        <ul>
+                            <li>📊 <strong>Monitorear</strong> compradores internacionales de carbón térmico y metalúrgico</li>
+                            <li>💹 <strong>Simular</strong> escenarios financieros con análisis de márgenes</li>
+                            <li>🚢 <strong>Rastrear</strong> embarques y cadena logística</li>
+                            <li>📄 <strong>Gestionar</strong> cotizaciones y negociaciones activas</li>
+                            <li>👥 <strong>Administrar</strong> el equipo y las integraciones externas</li>
+                        </ul>
+                        <div class="help-note"><i data-lucide="lightbulb"></i><span>La aplicación funciona 100% en el navegador. No requiere instalación local.</span></div>
+                    </div>
+                </div>
+
+                <!-- S2: Acceso -->
+                <div class="help-card glass-card" id="help-s2">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="globe"></i> 2. Acceso a la Aplicación</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <table>
+                            <thead><tr><th>Modalidad</th><th>URL / Ruta</th></tr></thead>
+                            <tbody>
+                                <tr><td>🌐 Producción (Cloudflare)</td><td><a href="https://antigravity-coal.pages.dev" target="_blank">antigravity-coal.pages.dev</a></td></tr>
+                                <tr><td>💻 Local</td><td>Abrir <code>index.html</code> desde el explorador de archivos</td></tr>
+                            </tbody>
+                        </table>
+                        <h4>Requisitos</h4>
+                        <table>
+                            <thead><tr><th>Requisito</th><th>Detalle</th></tr></thead>
+                            <tbody>
+                                <tr><td>Navegador</td><td>Chrome, Firefox, Edge, Safari (versión reciente)</td></tr>
+                                <tr><td>Conexión</td><td>Necesaria para cargar fuentes e íonos</td></tr>
+                                <tr><td>Resolución</td><td>Mínimo 1024px de ancho</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- S3: Navegación -->
+                <div class="help-card glass-card" id="help-s3">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="navigation"></i> 3. Navegación Principal</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <p>La barra lateral izquierda (<strong>Sidebar</strong>) contiene el menú principal. Siempre es visible.</p>
+                        <table>
+                            <thead><tr><th>Ícono</th><th>Sección</th><th>Descripción</th></tr></thead>
+                            <tbody>
+                                <tr><td>📊</td><td><strong>Dashboard</strong></td><td>Panel principal con métricas y tabla de compradores</td></tr>
+                                <tr><td>🧮</td><td><strong>Simulador</strong></td><td>Análisis de escenarios financieros</td></tr>
+                                <tr><td>👥</td><td><strong>Compradores</strong></td><td>Directorio de clientes con datos de contacto</td></tr>
+                                <tr><td>🚢</td><td><strong>Logística</strong></td><td>Seguimiento de embarques y estados</td></tr>
+                                <tr><td>📄</td><td><strong>Cotizaciones</strong></td><td>Historial de ofertas y negociaciones</td></tr>
+                                <tr><td>⚙️</td><td><strong>Configuración</strong></td><td>Perfil, preferencias, integraciones y personal</td></tr>
+                                <tr><td>📖</td><td><strong>Ayuda</strong></td><td>Este manual de usuario con descarga en PDF</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="help-tip"><i data-lucide="zap"></i><span>La app cambia de sección <strong>sin recargar la página</strong> (Single Page Application).</span></div>
+                    </div>
+                </div>
+
+                <!-- S4: Dashboard -->
+                <div class="help-card glass-card" id="help-s4">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="layout-dashboard"></i> 4. Dashboard — Panel Principal</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <h4>Métricas (KPIs)</h4>
+                        <table>
+                            <thead><tr><th>Tarjeta</th><th>Qué muestra</th></tr></thead>
+                            <tbody>
+                                <tr><td>👥 Total Compradores</td><td>Número total de clientes registrados</td></tr>
+                                <tr><td>📈 Volumen Total (MT)</td><td>Suma de toneladas de todos los compradores</td></tr>
+                                <tr><td>📊 Promedio por Cliente</td><td>Promedio de MT por cliente</td></tr>
+                                <tr><td>🏆 Clientes Estratégicos</td><td>Clientes con volumen ≥ 100,000 MT</td></tr>
+                            </tbody>
+                        </table>
+                        <h4>Filtros y Búsqueda</h4>
+                        <p>Usa la barra de búsqueda superior para filtrar por nombre, puerto o país. Los botones <code>Todos</code> / <code>Térmico</code> / <code>Metalúrgico</code> filtran la tabla.</p>
+                        <h4>Registrar Nuevo Comprador</h4>
+                        <ol><li>Clic en <strong>“+ Nuevo Registro”</strong></li><li>Completa el formulario modal</li><li>Clic en <strong>“Registrar Comprador”</strong></li></ol>
+                        <div class="help-tip"><i data-lucide="award"></i><span>Un cliente se marca como <strong>Estratégico</strong> automáticamente cuando su volumen supera las <strong>100,000 MT</strong>.</span></div>
+                    </div>
+                </div>
+
+                <!-- S5: Simulador -->
+                <div class="help-card glass-card" id="help-s5">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="calculator"></i> 5. Simulador Financiero</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <p>Analiza el margen de ganancia bajo <strong>3 escenarios financieros simultáneos</strong> en tiempo real.</p>
+                        <h4>Parámetros</h4>
+                        <table>
+                            <thead><tr><th>Campo</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+                            <tbody>
+                                <tr><td>Precio de Venta ($/MT)</td><td>Precio al que vendes el carbón</td><td>$120</td></tr>
+                                <tr><td>Costo en Origen ($/MT)</td><td>Costo de adquisición</td><td>$65</td></tr>
+                                <tr><td>Flete Logístico ($/MT)</td><td>Costo de transporte marítimo</td><td>$25</td></tr>
+                                <tr><td>Volumen Total (MT)</td><td>Cantidad total de la operación</td><td>50,000</td></tr>
+                            </tbody>
+                        </table>
+                        <h4>Escenarios de Resultado</h4>
+                        <table>
+                            <thead><tr><th>Escenario</th><th>Color</th><th>Significado</th></tr></thead>
+                            <tbody>
+                                <tr><td>🟢 Optimista</td><td>Verde</td><td>Mejor caso: precio alto, flete bajo</td></tr>
+                                <tr><td>🔵 Caso Base</td><td>Azul</td><td>Exactamente los valores ingresados</td></tr>
+                                <tr><td>🔴 Pesimista</td><td>Rojo</td><td>Peor caso: precio bajo, flete alto</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Cada tarjeta muestra: <strong>Margen Neto ($)</strong>, <strong>Margen (%)</strong> y <strong>Distribución de Flujo</strong> (Anticipo 30% / Mitad 40% / Final 30%).</p>
+                    </div>
+                </div>
+
+                <!-- S6: Compradores -->
+                <div class="help-card glass-card" id="help-s6">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="users"></i> 6. Compradores — Directorio</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <p>Base de datos completa de clientes con información corporativa y de representantes legales.</p>
+                        <h4>Panel de Detalle</h4>
+                        <p>Haz clic en <strong>"👁 Ver"</strong> en cualquier fila para abrir el panel lateral con datos de empresa y representante legal. Todos los campos son <strong>editables directamente</strong>: haz clic en el campo, modifica y guarda con el botón correspondiente.</p>
+                        <div class="help-tip"><i data-lucide="edit-2"></i><span>Los cambios en el panel de detalle se reflejan inmediatamente en la tabla del directorio.</span></div>
+                    </div>
+                </div>
+
+                <!-- S7: Logística -->
+                <div class="help-card glass-card" id="help-s7">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="ship"></i> 7. Logística — Embarques</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <table>
+                            <thead><tr><th>Estado</th><th>Color</th><th>Significado</th></tr></thead>
+                            <tbody>
+                                <tr><td>🔵 En Tránsito</td><td>Azul</td><td>El buque está navegando hacia destino</td></tr>
+                                <tr><td>🟡 En Puerto</td><td>Amarillo</td><td>El buque llegó, en proceso de descarga</td></tr>
+                                <tr><td>🟢 Entregado</td><td>Verde</td><td>Cargamento recibido por el cliente</td></tr>
+                            </tbody>
+                        </table>
+                        <h4>KPIs de Logística</h4>
+                        <ul>
+                            <li><strong>Embarques Activos</strong>: total de embarques en curso</li>
+                            <li><strong>Toneladas en Ruta</strong>: volumen total actualmente en tránsito</li>
+                            <li><strong>Entregados (Mes)</strong>: embarques completados en el mes actual</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- S8: Cotizaciones -->
+                <div class="help-card glass-card" id="help-s8">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="file-text"></i> 8. Cotizaciones</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <table>
+                            <thead><tr><th>Filtro</th><th>Descripción</th></tr></thead>
+                            <tbody>
+                                <tr><td>Todos</td><td>Muestra toda la lista de cotizaciones</td></tr>
+                                <tr><td>Pendiente</td><td>Ofertas en espera de respuesta del cliente</td></tr>
+                                <tr><td>Aprobada</td><td>Cotizaciones aceptadas por el cliente</td></tr>
+                                <tr><td>Rechazada</td><td>Ofertas descartadas</td></tr>
+                            </tbody>
+                        </table>
+                        <h4>KPIs de Cotizaciones</h4>
+                        <ul>
+                            <li><strong>Cotizaciones Activas</strong>: ofertas pendientes de respuesta</li>
+                            <li><strong>Aprobadas</strong>: cotizaciones aceptadas</li>
+                            <li><strong>Valor Total Activo</strong>: suma en USD de las vigentes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- S9: Configuración -->
+                <div class="help-card glass-card" id="help-s9">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="settings"></i> 9. Configuración</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <h4>Perfil de Usuario</h4>
+                        <p>Edita tu nombre, correo y rol. Guarda con el botón <strong>“Guardar Perfil”</strong>.</p>
+                        <h4>Preferencias del Sistema</h4>
+                        <table>
+                            <thead><tr><th>Preferencia</th><th>Tipo</th></tr></thead>
+                            <tbody>
+                                <tr><td>Modo Oscuro</td><td>Toggle ON/OFF</td></tr>
+                                <tr><td>Notificaciones por Email</td><td>Toggle ON/OFF</td></tr>
+                                <tr><td>Alertas de Precio</td><td>Toggle ON/OFF</td></tr>
+                                <tr><td>Moneda por Defecto</td><td>Selector (USD, EUR, COP…)</td></tr>
+                                <tr><td>Umbral Estratégico (MT)</td><td>Número editable</td></tr>
+                            </tbody>
+                        </table>
+                        <h4>Personal Registrado</h4>
+                        <p>Gestiona el equipo con <strong>“+ Nuevo Personal”</strong>. Activa o da de baja miembros con los botones de acción en la tabla.</p>
+                    </div>
+                </div>
+
+                <!-- S10: Idioma -->
+                <div class="help-card glass-card" id="help-s10">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="languages"></i> 10. Cambio de Idioma</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <p>La app soporta <strong>4 idiomas</strong>. Para cambiar el idioma:</p>
+                        <ol><li>Ve a <strong>⚙️ Configuración</strong></li><li>Busca la tarjeta <em>“Idioma de la Aplicación”</em></li><li>Haz clic en uno de los 4 botones de bandera</li></ol>
+                        <table>
+                            <thead><tr><th>Bandera</th><th>Idioma</th></tr></thead>
+                            <tbody>
+                                <tr><td>🇪🇸</td><td>Español (predeterminado)</td></tr>
+                                <tr><td>🇺🇸</td><td>English</td></tr>
+                                <tr><td>🇫🇷</td><td>Français</td></tr>
+                                <tr><td>🇧🇷</td><td>Português</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="help-note"><i data-lucide="info"></i><span>El cambio de idioma es inmediato y cubre todos los textos de la interfaz sin recargar la página.</span></div>
+                    </div>
+                </div>
+
+                <!-- S11: Integraciones -->
+                <div class="help-card glass-card" id="help-s11">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="plug"></i> 11. Integraciones</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <table>
+                            <thead><tr><th>Servicio</th><th>Descripción</th></tr></thead>
+                            <tbody>
+                                <tr><td>🔥 Firebase Firestore</td><td>Base de datos en la nube para persistir datos</td></tr>
+                                <tr><td>🚢 API MarineTraffic</td><td>Rastreo de buques en tiempo real</td></tr>
+                                <tr><td>📊 Google Sheets Export</td><td>Exportación automática de reportes</td></tr>
+                                <tr><td>🟠 Cloudflare</td><td>CDN, seguridad y red global (ya en producción)</td></tr>
+                            </tbody>
+                        </table>
+                        <h4>Cómo activar</h4>
+                        <ol>
+                            <li>Ve a <strong>⚙️ Configuración → Integraciones</strong></li>
+                            <li>Haz clic en <strong>“Activar”</strong> en el servicio deseado</li>
+                            <li>El badge cambia a 🟢 <strong>ACTIVO</strong> con animación</li>
+                        </ol>
+                        <div class="help-warning"><i data-lucide="alert-triangle"></i><span>Las integraciones con API keys (Firebase, MarineTraffic) requieren configuración adicional en el backend para conexión real en producción.</span></div>
+                    </div>
+                </div>
+
+                <!-- S12: Glosario -->
+                <div class="help-card glass-card" id="help-s12">
+                    <div class="help-card-header" onclick="toggleHelpCard(this)">
+                        <h3><i data-lucide="book"></i> 12. Glosario</h3>
+                        <i data-lucide="chevron-down" class="help-chevron"></i>
+                    </div>
+                    <div class="help-card-body">
+                        <table>
+                            <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>MT</strong></td><td>Métric Ton / Tonelada Métrica (1,000 kg)</td></tr>
+                                <tr><td><strong>Carbón Térmico</strong></td><td>Usado en plantas generadoras de electricidad</td></tr>
+                                <tr><td><strong>Carbón Metalúrgico</strong></td><td>Usado en la producción de acero (coque)</td></tr>
+                                <tr><td><strong>B2B</strong></td><td>Business-to-Business — comercio entre empresas</td></tr>
+                                <tr><td><strong>ETA</strong></td><td>Estimated Time of Arrival — Hora estimada de llegada</td></tr>
+                                <tr><td><strong>Margen Neto</strong></td><td>Ganancia después de restar todos los costos</td></tr>
+                                <tr><td><strong>Cliente Estratégico</strong></td><td>Comprador con volumen ≥ 100,000 MT</td></tr>
+                                <tr><td><strong>SPA</strong></td><td>Single Page Application — sin recargas de página</td></tr>
+                                <tr><td><strong>CDN</strong></td><td>Content Delivery Network (Cloudflare)</td></tr>
+                                <tr><td><strong>KPI</strong></td><td>Key Performance Indicator — indicador clave</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div><!-- end help-sections -->
+        </div><!-- end help-layout -->
+
+        <!-- Info footer -->
+        <div class="help-footer glass-card">
+            <div class="help-footer-item"><span>Versión</span><strong>1.0</strong></div>
+            <div class="help-footer-item"><span>URL Producción</span><a href="https://antigravity-coal.pages.dev" target="_blank">antigravity-coal.pages.dev</a></div>
+            <div class="help-footer-item"><span>Repositorio</span><a href="https://github.com/enriquearias24102026-maker/APP-COAL" target="_blank">GitHub →</a></div>
+            <div class="help-footer-item"><span>Idiomas</span><strong>🇪🇸 🇺🇸 🇫🇷 🇧🇷</strong></div>
+        </div>
+    </div><!-- end ayudaView -->
+
     
     <script src="translations.js"></script>
     <script src="script.js"></script>

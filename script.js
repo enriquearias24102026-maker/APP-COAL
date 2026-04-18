@@ -765,7 +765,8 @@ function setupNavigation() {
         'navCompradores': 'compradoresView',
         'navLogistica': 'logisticaView',
         'navCotizaciones': 'cotizacionesView',
-        'navConfiguracion': 'configuracionView'
+        'navConfiguracion': 'configuracionView',
+        'navAyuda': 'ayudaView'
     };
 
     navItems.forEach(item => {
@@ -811,8 +812,45 @@ function setupNavigation() {
     }
 }
 
+// ===== HELP SECTION FUNCTIONS =====
+
+function toggleHelpCard(header) {
+    const card = header.parentElement;
+    const isOpen = card.classList.contains('open');
+    card.classList.toggle('open', !isOpen);
+    const chevron = header.querySelector('.help-chevron');
+    if (chevron) chevron.setAttribute('data-lucide', isOpen ? 'chevron-down' : 'chevron-up');
+    if (window.lucide) lucide.createIcons();
+}
+
+function openHelpSection(id) {
+    const card = document.getElementById(id);
+    if (card) {
+        card.classList.add('open');
+        const chevron = card.querySelector('.help-chevron');
+        if (chevron) chevron.setAttribute('data-lucide', 'chevron-up');
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+    return false;
+}
+
+function exportManualPDF() {
+    // Open all sections so all content is visible in the PDF
+    document.querySelectorAll('.help-card').forEach(c => {
+        c.classList.add('open');
+        const ch = c.querySelector('.help-chevron');
+        if (ch) ch.setAttribute('data-lucide', 'chevron-up');
+    });
+    if (window.lucide) lucide.createIcons();
+    // Give icons a moment to render, then print
+    setTimeout(() => window.print(), 300);
+}
+
+
 function setupRegistration() {
     const modal = document.getElementById('registrationModal');
+
     const btnOpen = document.getElementById('btnOpenRegister');
     const btnClose = document.getElementById('btnCloseRegister');
     const btnCancel = document.getElementById('btnCancelRegister');
